@@ -269,7 +269,9 @@ def filter_and_load_models(
         in_index={item["id"].split("/")[-1] for item in models},
     )
     failure_report.save_report(report_json, report)
-    print(f"{len(report)} model(s) left out, with the reason, in {report_json}")
+    print(
+        f"{len(report)} model(s) left out, with the reason, in {report_json}"
+    )
     return models_v0_5
 
 
