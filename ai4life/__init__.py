@@ -27,6 +27,7 @@ import numpy as np
 import torchvision  # noqa: F401
 import os
 
+from bioimageio.core import create_prediction_pipeline
 from bioimageio.core import predict as predict_
 import tempfile
 from bioimageio.core import Tensor
@@ -271,17 +272,69 @@ def _fill_missing_inputs(model, input_ids, input_data):
         input_data[member_id] = test_sample.members[member_id]
 
 
+# Weight formats of the main environment, in bioimageio.core's order.
+TORCH_WEIGHT_FORMATS = ("pytorch_state_dict", "torchscript", "onnx")
+
+
+def _weight_formats(model):
+    """Return the main-environment weight formats the model provides."""
+    weights = getattr(model, "weights", None)
+    return [
+        f for f in TORCH_WEIGHT_FORMATS
+        if getattr(weights, f, None) is not None
+    ]
+
+
+def _predict_with(model, sample, blocksize_parameter, weights_format=None):
+    """Predict, optionally with a given weight format."""
+    kwargs = {}
+    if blocksize_parameter is not None:
+        kwargs["blocksize_parameter"] = blocksize_parameter
+    if weights_format is None:
+        return predict_(model=model, inputs=sample, **kwargs)
+    with create_prediction_pipeline(
+        model, weights_format=weights_format
+    ) as pipeline:
+        return predict_(model=pipeline, inputs=sample, **kwargs)
+
+
 def _run_prediction(model_name, model, sample, blocksize_parameter=None):
-    """Predict with ``bioimageio.core``, in the model's runtime."""
+    """Predict with ``bioimageio.core``, in the model's runtime.
+
+    If prediction fails with the default weights, the model's other
+    weight formats are tried in turn before giving up.
+    """
     if _runtime_of(model_name) == "tf":
         return _predict_in_tf_environment(
             model_name, sample, blocksize_parameter
         )
-    if blocksize_parameter is None:
-        return predict_(model=model, inputs=sample)
-    return predict_(
-        model=model, inputs=sample, blocksize_parameter=blocksize_parameter
-    )
+    formats = _weight_formats(model)
+    try:
+        return _predict_with(model, sample, blocksize_parameter)
+    except Exception as error:
+        if len(formats) < 2:
+            raise
+        first_error = error
+        logger.warning(
+            "Prediction with %s weights failed (%s); trying other formats.",
+            formats[0],
+            error,
+        )
+    for weights_format in formats[1:]:
+        try:
+            result = _predict_with(
+                model, sample, blocksize_parameter, weights_format
+            )
+        except Exception as error:
+            logger.warning(
+                "Prediction with %s weights failed (%s).",
+                weights_format,
+                error,
+            )
+            continue
+        logger.info("Prediction succeeded with %s weights.", weights_format)
+        return result
+    raise first_error
 
 
 def warm(**kwargs):
