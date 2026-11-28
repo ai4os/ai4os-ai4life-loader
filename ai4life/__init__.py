@@ -217,14 +217,19 @@ def _predict_in_tf_environment(model_name, sample, blocksize_parameter):
             text=True,
         )
         if process.returncode != 0:
-            logger.error("TensorFlow runner output:\n%s", process.stderr[-5000:])
+            logger.error(
+                "TensorFlow runner output:\n%s", process.stderr[-5000:]
+            )
             error_file = os.path.join(work_dir, "error.json")
             if os.path.exists(error_file):
                 with open(error_file) as f:
                     error = json.load(f)
                 # ValueError keeps the blocked-prediction fallback in
                 # predict() working.
-                kind = ValueError if error["type"] == "ValueError" else RuntimeError
+                if error["type"] == "ValueError":
+                    kind = ValueError
+                else:
+                    kind = RuntimeError
                 raise kind(f"{error['type']}: {error['message']}")
             raise RuntimeError(
                 "The TensorFlow runner failed (exit code "

@@ -87,5 +87,10 @@ def load_report(path):
 def save_report(path, report):
     """Write a report, sorted by model nickname."""
     with open(path, "w", encoding="utf-8") as file:
-        json.dump(dict(sorted(report.items())), file, indent=2, ensure_ascii=False)
+        json.dump(
+            dict(sorted(report.items())),
+            file,
+            indent=2,
+            ensure_ascii=False,
+        )
         file.write("\n")

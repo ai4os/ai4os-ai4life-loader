@@ -81,7 +81,9 @@ def load_model_description(model_name, perform_io_checks=False, models=None):
     _, entry = get_model_entry(model_name, models)
     source = (entry or {}).get("source") or model_name.split(" ", 1)[0]
     model = load_description(
-        source, format_version=FORMAT_VERSION, perform_io_checks=perform_io_checks
+        source,
+        format_version=FORMAT_VERSION,
+        perform_io_checks=perform_io_checks,
     )
     if not isinstance(model, v0_5.ModelDescr):
         logger.error(

@@ -10,7 +10,8 @@ Usage:
 
 ``<work dir>/inputs.json`` lists the input tensors::
 
-    {"members": {"<member id>": {"file": "input_0.npy", "dims": ["b", "c", "y", "x"]}},
+    {"members": {"<member id>": {"file": "input_0.npy",
+                                 "dims": ["b", "c", "y", "x"]}},
      "blocksize_parameter": 10}
 
 ``blocksize_parameter`` is optional. The script writes the output tensors
@@ -35,7 +36,9 @@ def _predict(source, work_dir):
         request = json.load(f)
 
     # As in the main environment: a v0.4 description is updated to v0.5.
-    model = load_description(source, format_version="0.5", perform_io_checks=False)
+    model = load_description(
+        source, format_version="0.5", perform_io_checks=False
+    )
     if type(model).__name__ == "InvalidDescr":
         raise ValueError(f"Invalid model description: {source}")
 
@@ -66,7 +69,8 @@ def _predict(source, work_dir):
             "file": file_name,
             "dims": [str(dim) for dim in tensor.dims],
         }
-    with open(os.path.join(work_dir, "outputs.json"), "w", encoding="utf-8") as f:
+    outputs_file = os.path.join(work_dir, "outputs.json")
+    with open(outputs_file, "w", encoding="utf-8") as f:
         json.dump({"members": outputs}, f)
 
 
@@ -81,7 +85,8 @@ def main():
         _predict(source, work_dir)
     except Exception as e:
         traceback.print_exc()
-        with open(os.path.join(work_dir, "error.json"), "w", encoding="utf-8") as f:
+        error_file = os.path.join(work_dir, "error.json")
+        with open(error_file, "w", encoding="utf-8") as f:
             json.dump({"type": type(e).__name__, "message": str(e)}, f)
         return 2
     return 0
