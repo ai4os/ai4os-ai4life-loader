@@ -376,11 +376,14 @@ def predict(model_name, **options):
         with tempfile.TemporaryDirectory() as tmpdir:
             for id, option in zip(input_ids, options_input):
 
-                if id in [
+                # The first input is always the uploaded file, whatever the
+                # model calls it (SAM models call it "image").
+                is_file = option == "input_file" or id in [
                     "image",
                     "mask_prompts",
                     "embeddings",
-                ] and options.get(option):
+                ]
+                if is_file and options.get(option):
 
                     input_data[id], _ = utils._copy_file_to_tmpdir(
                         options[option], tmpdir, input_output_info
