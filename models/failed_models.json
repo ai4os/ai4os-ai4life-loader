@@ -1,4 +1,24 @@
 {
+  "beautiful-sheep": {
+    "status": "failed",
+    "stage": "prediction test",
+    "reason": "ValueError: ValueError: Invalid model description: https://hypha.aicell.io/bioimage-io/artifacts/beautiful-sheep/files/rdf.yaml?version=v0",
+    "checked": "2026-11-28",
+    "loader_version": "0.0.1",
+    "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/37",
+    "version": "v0",
+    "source": "https://hypha.aicell.io/bioimage-io/artifacts/beautiful-sheep/files/rdf.yaml?version=v0"
+  },
+  "chatty-frog": {
+    "status": "failed",
+    "stage": "prediction test",
+    "reason": "ValueError: ValueError: Invalid model description: https://hypha.aicell.io/bioimage-io/artifacts/chatty-frog/files/rdf.yaml?version=v0",
+    "checked": "2026-11-28",
+    "loader_version": "0.0.1",
+    "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/38",
+    "version": "v0",
+    "source": "https://hypha.aicell.io/bioimage-io/artifacts/chatty-frog/files/rdf.yaml?version=v0"
+  },
   "committed-turkey": {
     "status": "not supported",
     "stage": "filter",
@@ -8,6 +28,26 @@
     "version": "v0",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/committed-turkey/files/rdf.yaml?version=v0"
   },
+  "creative-panda": {
+    "status": "failed",
+    "stage": "prediction test",
+    "reason": "ValueError: ValueError: Invalid model description: https://hypha.aicell.io/bioimage-io/artifacts/creative-panda/files/rdf.yaml?version=v0",
+    "checked": "2026-11-28",
+    "loader_version": "0.0.1",
+    "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/39",
+    "version": "v0",
+    "source": "https://hypha.aicell.io/bioimage-io/artifacts/creative-panda/files/rdf.yaml?version=v0"
+  },
+  "discreet-rooster": {
+    "status": "failed",
+    "stage": "prediction test",
+    "reason": "ValueError: ValueError: Invalid model description: https://hypha.aicell.io/bioimage-io/artifacts/discreet-rooster/files/rdf.yaml?version=v0",
+    "checked": "2026-11-28",
+    "loader_version": "0.0.1",
+    "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/40",
+    "version": "v0",
+    "source": "https://hypha.aicell.io/bioimage-io/artifacts/discreet-rooster/files/rdf.yaml?version=v0"
+  },
   "dynamic-t-rex": {
     "status": "failed",
     "stage": "filter",
@@ -16,6 +56,36 @@
     "loader_version": "0.0.1",
     "version": "v0",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/dynamic-t-rex/files/rdf.yaml?version=v0"
+  },
+  "easy-going-sauropod": {
+    "status": "failed",
+    "stage": "prediction test",
+    "reason": "ValueError: ValueError: Invalid model description: https://hypha.aicell.io/bioimage-io/artifacts/easy-going-sauropod/files/rdf.yaml?version=v0",
+    "checked": "2026-11-28",
+    "loader_version": "0.0.1",
+    "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/41",
+    "version": "v0",
+    "source": "https://hypha.aicell.io/bioimage-io/artifacts/easy-going-sauropod/files/rdf.yaml?version=v0"
+  },
+  "efficient-chipmunk": {
+    "status": "failed",
+    "stage": "prediction test",
+    "reason": "ModuleNotFoundError(\"No module named 'plantseg'\") [single exception in ExceptionGroup]",
+    "checked": "2026-11-28",
+    "loader_version": "0.0.1",
+    "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/42",
+    "version": "v0",
+    "source": "https://hypha.aicell.io/bioimage-io/artifacts/efficient-chipmunk/files/rdf.yaml?version=v0"
+  },
+  "fearless-crab": {
+    "status": "failed",
+    "stage": "prediction test",
+    "reason": "ValueError: ValueError: Invalid model description: https://hypha.aicell.io/bioimage-io/artifacts/fearless-crab/files/rdf.yaml?version=v0",
+    "checked": "2026-11-28",
+    "loader_version": "0.0.1",
+    "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/43",
+    "version": "v0",
+    "source": "https://hypha.aicell.io/bioimage-io/artifacts/fearless-crab/files/rdf.yaml?version=v0"
   },
   "gorgeous-eagle": {
     "status": "failed",
@@ -37,6 +107,16 @@
     "version": "v0",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/gregarious-seashell/files/bioimageio.yaml?version=v0"
   },
+  "humorous-owl": {
+    "status": "failed",
+    "stage": "prediction test",
+    "reason": "ValueError: ValueError: Invalid model description: https://hypha.aicell.io/bioimage-io/artifacts/humorous-owl/files/rdf.yaml?version=v0",
+    "checked": "2026-11-28",
+    "loader_version": "0.0.1",
+    "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/44",
+    "version": "v0",
+    "source": "https://hypha.aicell.io/bioimage-io/artifacts/humorous-owl/files/rdf.yaml?version=v0"
+  },
   "impartial-shark": {
     "status": "not supported",
     "stage": "filter",
@@ -56,6 +136,16 @@
     "version": "v0",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/lively-shark/files/rdf.yaml?version=v0"
   },
+  "modest-octopus": {
+    "status": "failed",
+    "stage": "prediction test",
+    "reason": "ValueError: ValueError: Invalid model description: https://hypha.aicell.io/bioimage-io/artifacts/modest-octopus/files/rdf.yaml?version=v0",
+    "checked": "2026-11-28",
+    "loader_version": "0.0.1",
+    "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/45",
+    "version": "v0",
+    "source": "https://hypha.aicell.io/bioimage-io/artifacts/modest-octopus/files/rdf.yaml?version=v0"
+  },
   "modest-spider": {
     "status": "failed",
     "stage": "filter",
@@ -64,6 +154,16 @@
     "loader_version": "0.0.1",
     "version": "v0",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/modest-spider/files/rdf.yaml?version=v0"
+  },
+  "naked-microbe": {
+    "status": "failed",
+    "stage": "prediction test",
+    "reason": "ValueError: ValueError: Invalid model description: https://hypha.aicell.io/bioimage-io/artifacts/naked-microbe/files/rdf.yaml?version=v0",
+    "checked": "2026-11-28",
+    "loader_version": "0.0.1",
+    "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/46",
+    "version": "v0",
+    "source": "https://hypha.aicell.io/bioimage-io/artifacts/naked-microbe/files/rdf.yaml?version=v0"
   },
   "naked-rabbit": {
     "status": "failed",
@@ -75,6 +175,26 @@
     "version": "v0",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/naked-rabbit/files/rdf.yaml?version=v0"
   },
+  "nice-peacock": {
+    "status": "failed",
+    "stage": "prediction test",
+    "reason": "ValueError: Missing non-optional model inputs: {'t_for_conv', 't_for_fc'}",
+    "checked": "2026-11-28",
+    "loader_version": "0.0.1",
+    "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/47",
+    "version": "v0",
+    "source": "https://hypha.aicell.io/bioimage-io/artifacts/nice-peacock/files/rdf.yaml?version=v0"
+  },
+  "non-judgemental-eagle": {
+    "status": "failed",
+    "stage": "prediction test",
+    "reason": "ValueError: ValueError: Invalid model description: https://hypha.aicell.io/bioimage-io/artifacts/non-judgemental-eagle/files/rdf.yaml?version=v0",
+    "checked": "2026-11-28",
+    "loader_version": "0.0.1",
+    "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/48",
+    "version": "v0",
+    "source": "https://hypha.aicell.io/bioimage-io/artifacts/non-judgemental-eagle/files/rdf.yaml?version=v0"
+  },
   "patient-swan": {
     "status": "failed",
     "stage": "prediction test",
@@ -85,6 +205,26 @@
     "version": "v0",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/patient-swan/files/rdf.yaml?version=v0"
   },
+  "persistent-ladybird": {
+    "status": "failed",
+    "stage": "prediction test",
+    "reason": "RuntimeError: The following operation failed in the TorchScript interpreter.",
+    "checked": "2026-11-28",
+    "loader_version": "0.0.1",
+    "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/49",
+    "version": "v0",
+    "source": "https://hypha.aicell.io/bioimage-io/artifacts/persistent-ladybird/files/rdf.yaml?version=v0"
+  },
+  "placid-llama": {
+    "status": "failed",
+    "stage": "prediction test",
+    "reason": "ValueError: ValueError: Invalid model description: https://hypha.aicell.io/bioimage-io/artifacts/placid-llama/files/rdf.yaml?version=v0",
+    "checked": "2026-11-28",
+    "loader_version": "0.0.1",
+    "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/50",
+    "version": "v0",
+    "source": "https://hypha.aicell.io/bioimage-io/artifacts/placid-llama/files/rdf.yaml?version=v0"
+  },
   "playful-boar": {
     "status": "failed",
     "stage": "prediction test",
@@ -94,6 +234,24 @@
     "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/28",
     "version": "v0",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/playful-boar/files/bioimageio.yaml?version=v0"
+  },
+  "sincere-microbe": {
+    "status": "failed",
+    "stage": "prediction test",
+    "reason": "ValueError: ValueError: Invalid model description: https://hypha.aicell.io/bioimage-io/artifacts/sincere-microbe/files/rdf.yaml?version=v0",
+    "checked": "2026-11-28",
+    "loader_version": "0.0.1",
+    "version": "v0",
+    "source": "https://hypha.aicell.io/bioimage-io/artifacts/sincere-microbe/files/rdf.yaml?version=v0"
+  },
+  "sympathetic-mosquito": {
+    "status": "failed",
+    "stage": "prediction test",
+    "reason": "ValueError: ValueError: Invalid model description: https://hypha.aicell.io/bioimage-io/artifacts/sympathetic-mosquito/files/rdf.yaml?version=v0",
+    "checked": "2026-11-28",
+    "loader_version": "0.0.1",
+    "version": "v0",
+    "source": "https://hypha.aicell.io/bioimage-io/artifacts/sympathetic-mosquito/files/rdf.yaml?version=v0"
   },
   "talkative-mouse": {
     "status": "failed",
