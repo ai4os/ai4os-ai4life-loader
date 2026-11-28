@@ -34,7 +34,8 @@ def _predict(source, work_dir):
     with open(os.path.join(work_dir, "inputs.json"), encoding="utf-8") as f:
         request = json.load(f)
 
-    model = load_description(source, perform_io_checks=False)
+    # As in the main environment: a v0.4 description is updated to v0.5.
+    model = load_description(source, format_version="0.5", perform_io_checks=False)
     if type(model).__name__ == "InvalidDescr":
         raise ValueError(f"Invalid model description: {source}")
 

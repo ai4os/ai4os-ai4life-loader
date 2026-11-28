@@ -1,8 +1,10 @@
 """Filter the bioimage.io collection for models supported on AI4EOSC.
 
 Reads the bioimage.io collection index (``index.json``), loads the latest
-version of every model and keeps the models that have a native v0.5
-description and PyTorch weights (``torchscript`` or ``pytorch_state_dict``).
+version of every model and keeps the models whose weights can run on
+AI4EOSC (PyTorch, ONNX or TensorFlow, see ``RUNTIME_WEIGHT_FORMATS``).
+Older v0.4 descriptions are updated to v0.5 when loading
+(``TARGET_FORMAT_VERSION``), so the rest of the code only sees v0.5.
 
 The result is written to ``filtered_models.json``, keyed by
 ``"<nickname> <emoji>"`` (e.g. ``"affable-shark 🦈"``). Each entry stores
@@ -26,6 +28,11 @@ try:
     from ai4life import failure_report
 except ImportError:  # run as a script without the package installed
     import failure_report
+
+# Every description is loaded as this format version: older (v0.4) ones are
+# updated by bioimageio.spec. Pinned to "0.5", not "latest", so a future
+# format version does not change what the loader receives.
+TARGET_FORMAT_VERSION = "0.5"
 
 INDEX_URL = (
     "https://raw.githubusercontent.com/bioimage-io/collection/"
@@ -82,13 +89,21 @@ def _load(source, perform_io_checks):
     Returns ``(model, source_that_worked)``.
     """
     try:
-        model = load_description(source, perform_io_checks=perform_io_checks)
+        model = load_description(
+            source,
+            format_version=TARGET_FORMAT_VERSION,
+            perform_io_checks=perform_io_checks,
+        )
         return model, source
     except Exception:
         if "?" not in source:
             raise
         plain = source.split("?", 1)[0]
-        model = load_description(plain, perform_io_checks=perform_io_checks)
+        model = load_description(
+            plain,
+            format_version=TARGET_FORMAT_VERSION,
+            perform_io_checks=perform_io_checks,
+        )
         return model, plain
 
 
@@ -244,7 +259,8 @@ def filter_and_load_models(
 
         if not isinstance(model, v0_5.ModelDescr):
             if type(model).__name__ == "InvalidDescr":
-                msg = "invalid model description"
+                # includes v0.4 descriptions that could not be updated
+                msg = "invalid model description (after updating to v0.5)"
                 failed_models.append((nickname, msg))
                 _left_out(
                     filter_report,
@@ -260,7 +276,7 @@ def filter_and_load_models(
                     nickname,
                     failure_report.NOT_SUPPORTED,
                     f"format version {getattr(model, 'format_version', '?')}"
-                    " (only native v0.5 descriptions are supported)",
+                    f" (could not be loaded as v{TARGET_FORMAT_VERSION})",
                     version,
                     source,
                 )

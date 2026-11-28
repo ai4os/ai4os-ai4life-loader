@@ -65,16 +65,24 @@ def get_model_entry(model_name, models=None):
     return None, None
 
 
+# Load every description as v0.5: older (v0.4) ones are updated by
+# bioimageio.spec, as in the filter (TARGET_FORMAT_VERSION there).
+FORMAT_VERSION = "0.5"
+
+
 def load_model_description(model_name, perform_io_checks=False, models=None):
     """Load the v0.5 description of a supported model.
 
     The model is loaded from the ``source`` URL stored in
     filtered_models.json. If the model is not listed there (or has no
-    ``source``), it is loaded by its nickname instead.
+    ``source``), it is loaded by its nickname instead. A v0.4 description
+    is updated to v0.5.
     """
     _, entry = get_model_entry(model_name, models)
     source = (entry or {}).get("source") or model_name.split(" ", 1)[0]
-    model = load_description(source, perform_io_checks=perform_io_checks)
+    model = load_description(
+        source, format_version=FORMAT_VERSION, perform_io_checks=perform_io_checks
+    )
     if not isinstance(model, v0_5.ModelDescr):
         logger.error(
             "Validation summary for %s:\n%s",
