@@ -18,7 +18,7 @@ setuptools<81
 matplotlib~=3.9.0
 segment-anything
 Mobile-SAM @ git+https://github.com/ChaoningZhang/MobileSAM.git
-micro-sam
+micro-sam<2  # 2.0 moved instance_segmentation (used by diplomatic-bug)
 torchvision
 # Cellpose 3 for the Cellpose 3 models; Cellpose 4 models get cellpose.vit
 # from ai4life/cellpose4_vit.py (see ai4life/__init__.py)

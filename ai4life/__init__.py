@@ -15,6 +15,7 @@ import functools
 import importlib.abc
 import importlib.util
 import inspect
+import copy
 import json
 import logging
 import subprocess
@@ -286,7 +287,12 @@ def _weight_formats(model):
 
 
 def _predict_with(model, sample, blocksize_parameter, weights_format=None):
-    """Predict, optionally with a given weight format."""
+    """Predict, optionally with a given weight format.
+
+    Preprocessing changes the sample in place, so each attempt gets
+    its own copy.
+    """
+    sample = copy.deepcopy(sample)
     kwargs = {}
     if blocksize_parameter is not None:
         kwargs["blocksize_parameter"] = blocksize_parameter
@@ -298,16 +304,8 @@ def _predict_with(model, sample, blocksize_parameter, weights_format=None):
         return predict_(model=pipeline, inputs=sample, **kwargs)
 
 
-def _run_prediction(model_name, model, sample, blocksize_parameter=None):
-    """Predict with ``bioimageio.core``, in the model's runtime.
-
-    If prediction fails with the default weights, the model's other
-    weight formats are tried in turn before giving up.
-    """
-    if _runtime_of(model_name) == "tf":
-        return _predict_in_tf_environment(
-            model_name, sample, blocksize_parameter
-        )
+def _try_weight_formats(model, sample, blocksize_parameter):
+    """Predict with the default weights, then with each other format."""
     formats = _weight_formats(model)
     try:
         return _predict_with(model, sample, blocksize_parameter)
@@ -335,6 +333,32 @@ def _run_prediction(model_name, model, sample, blocksize_parameter=None):
         logger.info("Prediction succeeded with %s weights.", weights_format)
         return result
     raise first_error
+
+
+def _run_prediction(model_name, model, sample, blocksize_parameter=None):
+    """Predict with ``bioimageio.core``, in the model's runtime.
+
+    If prediction fails with the default weights, the model's other
+    weight formats are tried in turn. If tiled prediction still fails,
+    the whole image is predicted at once, without tiling.
+    """
+    if _runtime_of(model_name) == "tf":
+        return _predict_in_tf_environment(
+            model_name, sample, blocksize_parameter
+        )
+    try:
+        return _try_weight_formats(model, sample, blocksize_parameter)
+    except Exception as error:
+        if blocksize_parameter is None:
+            raise
+        logger.warning(
+            "Tiled prediction failed (%s); predicting without tiling.",
+            error,
+        )
+        try:
+            return _try_weight_formats(model, sample, None)
+        except Exception:
+            raise error
 
 
 def warm(**kwargs):
