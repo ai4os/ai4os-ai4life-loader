@@ -108,6 +108,50 @@
             "https://hypha.aicell.io/bioimage-io/artifacts/hiding-blowfish/files/cover.png"
         ]
     },
+    "humorous-owl \ud83e\udd89": {
+        "id": "humorous-owl",
+        "nickname": "humorous-owl",
+        "nickname_icon": "\ud83e\udd89",
+        "type": "model",
+        "name": "Cell Segmentation from Membrane Staining for Plant Tissues",
+        "description": "A 3D U-net to predict cell membranes in plant tissues, trained on volumes of Arabidopsis thaliana ovules acquired on a confocal microscope.",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/humorous-owl",
+        "version": "v0",
+        "created": "2025-07-01T22:53:01Z",
+        "sha256": "36a045aae147e325bcea3926b794c1531ce885af2334e5da8a32879f8f236a11",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/humorous-owl/files/rdf.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/humorous-owl/files/rdf.yaml?version=v0",
+        "tags": [
+            "zerocostdl4mic",
+            "deepimagej",
+            "segmentation",
+            "3d",
+            "unet",
+            "fluorescence-light-microscopy",
+            "cell-membrane",
+            "plant",
+            "arabidopsis",
+            "tensorflow"
+        ],
+        "weight_formats": [
+            "keras_hdf5",
+            "tensorflow_saved_model_bundle"
+        ],
+        "runtime": "tf",
+        "authors": [
+            {
+                "name": "DeepImageJ"
+            },
+            {
+                "name": "ZeroCostDL4Mic"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/humorous-owl/files/input.png",
+            "https://hypha.aicell.io/bioimage-io/artifacts/humorous-owl/files/output.png"
+        ]
+    },
     "hiding-tiger \ud83d\udc05": {
         "id": "hiding-tiger",
         "nickname": "hiding-tiger",
@@ -142,6 +186,47 @@
         ],
         "covers": [
             "https://hypha.aicell.io/bioimage-io/artifacts/hiding-tiger/files/cover.png"
+        ]
+    },
+    "chatty-frog \ud83d\udc38": {
+        "id": "chatty-frog",
+        "nickname": "chatty-frog",
+        "nickname_icon": "\ud83d\udc38",
+        "type": "model",
+        "name": "StarDist H E Nuclei Segmentation",
+        "description": "StarDist - Object Detection with Star-convex Shapes",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/chatty-frog",
+        "version": "v0",
+        "created": "2025-07-01T22:52:59Z",
+        "sha256": "10fdcca4a8394d50787c4747da9a035d8367e8e72196b68415b27060be699feb",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/chatty-frog/files/rdf.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/chatty-frog/files/rdf.yaml?version=v0",
+        "tags": [
+            "whole-slide-imaging",
+            "2d",
+            "nuclei",
+            "tensorflow",
+            "unet",
+            "instance-segmentation",
+            "object-detection",
+            "stardist"
+        ],
+        "weight_formats": [
+            "tensorflow_saved_model_bundle"
+        ],
+        "runtime": "tf",
+        "authors": [
+            {
+                "name": "Uwe Schmidt"
+            },
+            {
+                "name": "Martin Weigert"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/chatty-frog/files/stardist_logo.jpg",
+            "https://hypha.aicell.io/bioimage-io/artifacts/chatty-frog/files/example_histo.jpg"
         ]
     },
     "organized-badger \ud83e\udda1": {
@@ -215,6 +300,97 @@
             "https://hypha.aicell.io/bioimage-io/artifacts/kind-seashell/files/cover.png"
         ]
     },
+    "fearless-crab \ud83e\udd80": {
+        "id": "fearless-crab",
+        "nickname": "fearless-crab",
+        "nickname_icon": "\ud83e\udd80",
+        "type": "model",
+        "name": "StarDist Fluorescence Nuclei Segmentation",
+        "description": "StarDist - Object Detection with Star-convex Shapes",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/fearless-crab",
+        "version": "v0",
+        "created": "2025-07-01T22:52:57Z",
+        "sha256": "3099ad17dc82d33e8eca644a69e99121b55c7ddb0061f79d5f61915553922fbc",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/fearless-crab/files/rdf.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/fearless-crab/files/rdf.yaml?version=v0",
+        "tags": [
+            "fluorescence-light-microscopy",
+            "whole-slide-imaging",
+            "other",
+            "2d",
+            "cells",
+            "nuclei",
+            "tensorflow",
+            "fiji",
+            "unet",
+            "instance-segmentation",
+            "object-detection",
+            "stardist"
+        ],
+        "weight_formats": [
+            "tensorflow_saved_model_bundle"
+        ],
+        "runtime": "tf",
+        "authors": [
+            {
+                "name": "Uwe Schmidt"
+            },
+            {
+                "name": "Martin Weigert"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/fearless-crab/files/stardist_logo.jpg",
+            "https://hypha.aicell.io/bioimage-io/artifacts/fearless-crab/files/example_fluo.jpg"
+        ]
+    },
+    "discreet-rooster \ud83d\udc13": {
+        "id": "discreet-rooster",
+        "nickname": "discreet-rooster",
+        "nickname_icon": "\ud83d\udc13",
+        "type": "model",
+        "name": "Pancreatic Phase Contrast Cell Segmentation (U-Net)",
+        "description": "DeepImageJ compatible U-Net trained to segment phase contrast microscopy images of pancreatic stem cells on a 2D polystyrene substrate.",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/discreet-rooster",
+        "version": "v0",
+        "created": "2025-07-01T22:52:55Z",
+        "sha256": "d3dcc8bcad48d8a19fdc71cb068c445c4bab3d0342a0a2d0d67470c8eac93268",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/discreet-rooster/files/rdf.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/discreet-rooster/files/rdf.yaml?version=v0",
+        "tags": [
+            "deepimagej",
+            "pancreatic-stem-cells",
+            "segmentation",
+            "phase-contrast",
+            "unet",
+            "neubias",
+            "cell-tracking-challenge",
+            "transmission-light-microscopy",
+            "2d",
+            "cells",
+            "semantic-segmentation",
+            "tensorflow"
+        ],
+        "weight_formats": [
+            "keras_hdf5",
+            "tensorflow_saved_model_bundle"
+        ],
+        "runtime": "tf",
+        "authors": [
+            {
+                "name": "Ignacio Arganda Carreras"
+            },
+            {
+                "name": "DeepImageJ"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/discreet-rooster/files/exampleImage.png",
+            "https://hypha.aicell.io/bioimage-io/artifacts/discreet-rooster/files/resultImage.png"
+        ]
+    },
     "loyal-parrot \ud83e\udd9c": {
         "id": "loyal-parrot",
         "nickname": "loyal-parrot",
@@ -252,6 +428,50 @@
             "https://hypha.aicell.io/bioimage-io/artifacts/loyal-parrot/files/hpaseg-cover.png"
         ]
     },
+    "placid-llama \ud83e\udd99": {
+        "id": "placid-llama",
+        "nickname": "placid-llama",
+        "nickname_icon": "\ud83e\udd99",
+        "type": "model",
+        "name": "B  Sutilist bacteria segmentation - Widefield microscopy - 2D UNet",
+        "description": "This trained 2D U-Net model segments the contour, foreground and background of Bacillus Subtilis bacteria imaged with Widefield microscopy images. To obtain a unique label for each individual bacteria detected in the image one could run further watershed segmentation using the label 1 as the seed.",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/placid-llama",
+        "version": "v0",
+        "created": "2025-07-01T22:52:54Z",
+        "sha256": "95e0b2895b2bbef2c7d27377cb8bf236ca97d74ad567d32023d3490354e045c4",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/placid-llama/files/rdf.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/placid-llama/files/rdf.yaml?version=v0",
+        "tags": [
+            "zerocostdl4mic",
+            "deepimagej",
+            "segmentation",
+            "unet",
+            "semantic-segmentation",
+            "cells",
+            "fluorescence-light-microscopy",
+            "bacillus-subtilis",
+            "deepbacs",
+            "2d",
+            "tensorflow",
+            "microbiology",
+            "bacteria"
+        ],
+        "weight_formats": [
+            "keras_hdf5",
+            "tensorflow_saved_model_bundle"
+        ],
+        "runtime": "tf",
+        "authors": [
+            {
+                "name": "Estibaliz G\u00f3mez de Mariscal"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/placid-llama/files/cover_1.png",
+            "https://hypha.aicell.io/bioimage-io/artifacts/placid-llama/files/cover.png"
+        ]
+    },
     "willing-hedgehog \ud83e\udd94": {
         "id": "willing-hedgehog",
         "nickname": "willing-hedgehog",
@@ -285,6 +505,86 @@
         ],
         "covers": [
             "https://hypha.aicell.io/bioimage-io/artifacts/willing-hedgehog/files/cover.png"
+        ]
+    },
+    "non-judgemental-eagle \ud83e\udd85": {
+        "id": "non-judgemental-eagle",
+        "nickname": "non-judgemental-eagle",
+        "nickname_icon": "\ud83e\udd85",
+        "type": "model",
+        "name": "Arabidopsis Leaf Segmentation",
+        "description": "Perform leaf segmentation in light microscopy images of Arabidopsis",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/non-judgemental-eagle",
+        "version": "v0",
+        "created": "2025-07-01T22:52:53Z",
+        "sha256": "0f3f827b2acd435ab3f2c4bd9dabb111f42419452a04f8c975e7159016019034",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/non-judgemental-eagle/files/rdf.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/non-judgemental-eagle/files/rdf.yaml?version=v0",
+        "tags": [
+            "zerocostdl4mic",
+            "deepimagej",
+            "segmentation",
+            "unet"
+        ],
+        "weight_formats": [
+            "keras_hdf5",
+            "tensorflow_saved_model_bundle"
+        ],
+        "runtime": "tf",
+        "authors": [
+            {
+                "name": "Constantin Pape"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/non-judgemental-eagle/files/cover.png"
+        ]
+    },
+    "creative-panda \ud83d\udc3c": {
+        "id": "creative-panda",
+        "nickname": "creative-panda",
+        "nickname_icon": "\ud83d\udc3c",
+        "type": "model",
+        "name": "Neuron Segmentation in 2D EM (Membrane)",
+        "description": "2D UNet trained using ZeroCostDL4Mic notebooks on data from ISBI Challenge for neuron segmentation in Transmission Electron Microscopy images.",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/creative-panda",
+        "version": "v0",
+        "created": "2025-07-01T22:52:50Z",
+        "sha256": "b1a572dc13d18f265db9242c340c1de98b3ed0c01f4faa8ae12d61fe7ec98ae1",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/creative-panda/files/rdf.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/creative-panda/files/rdf.yaml?version=v0",
+        "tags": [
+            "zerocostdl4mic",
+            "deepimagej",
+            "segmentation",
+            "electron-microscopy",
+            "unet",
+            "isbi2012-challenge",
+            "neurons",
+            "brain",
+            "boundary-segmentation",
+            "2d"
+        ],
+        "weight_formats": [
+            "keras_hdf5",
+            "tensorflow_saved_model_bundle"
+        ],
+        "runtime": "tf",
+        "authors": [
+            {
+                "name": "ZeroCostDL4Mic team"
+            },
+            {
+                "name": "Constantin Pape"
+            },
+            {
+                "name": "DeepImageJ team"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/creative-panda/files/cover.png"
         ]
     },
     "conscientious-seashell \ud83d\udc1a": {
@@ -786,6 +1086,64 @@
             "https://hypha.aicell.io/bioimage-io/artifacts/independent-shrimp/files/cover.png"
         ]
     },
+    "naked-microbe \ud83e\udda0": {
+        "id": "naked-microbe",
+        "nickname": "naked-microbe",
+        "nickname_icon": "\ud83e\udda0",
+        "type": "model",
+        "name": "Small Extracellular Vesicle TEM Segmentation (Fully Residual U-Net)",
+        "description": "DeepImageJ compatible fully residual U-Net trained to segment small extracellular vesicles in 2D TEM images",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/naked-microbe",
+        "version": "v0",
+        "created": "2025-07-01T22:52:42Z",
+        "sha256": "accc1313e098694296ab786b3a2af25af1fde6d1cdeabd77bd97e3ad2ca14370",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/naked-microbe/files/rdf.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/naked-microbe/files/rdf.yaml?version=v0",
+        "tags": [
+            "deepimagej",
+            "extracellular-vesicles",
+            "segmentation",
+            "tem",
+            "frunet",
+            "exosomes",
+            "electron-microscopy",
+            "2d-segmentation",
+            "2d",
+            "tensorflow",
+            "segmentation",
+            "instance-segmentation"
+        ],
+        "weight_formats": [
+            "keras_hdf5",
+            "tensorflow_js",
+            "tensorflow_saved_model_bundle"
+        ],
+        "runtime": "tf",
+        "authors": [
+            {
+                "name": "Estibaliz G\u00f3mez-de-Mariscal"
+            },
+            {
+                "name": "Martin Ma\u0161ka"
+            },
+            {
+                "name": "Anna Kotrbov\u00e1"
+            },
+            {
+                "name": "Vendula Posp\u00edchalov\u00e1"
+            },
+            {
+                "name": "Pavel Matula"
+            },
+            {
+                "name": "Arrate Mu\u00f1oz-Barrutia"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/naked-microbe/files/frunet_sev.jpg"
+        ]
+    },
     "polite-pig \ud83d\udc16": {
         "id": "polite-pig",
         "nickname": "polite-pig",
@@ -903,6 +1261,101 @@
             "https://hypha.aicell.io/bioimage-io/artifacts/determined-chipmunk/files/cover.png"
         ]
     },
+    "easy-going-sauropod \ud83e\udd95": {
+        "id": "easy-going-sauropod",
+        "nickname": "easy-going-sauropod",
+        "nickname_icon": "\ud83e\udd95",
+        "type": "model",
+        "name": "Drosophila epithelia cell boundary segmentation of 2D projections",
+        "description": "For segmenting 2D projections of drosophila epithelia",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/easy-going-sauropod",
+        "version": "v0",
+        "created": "2025-07-01T22:52:38Z",
+        "sha256": "b407dbe11a8caa0cbaa446cdbcbfc7039d9a0a94c93c604e552d2016c4ad71c7",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/easy-going-sauropod/files/rdf.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/easy-going-sauropod/files/rdf.yaml?version=v0",
+        "tags": [
+            "drosophila",
+            "fluorescence-light-microscopy",
+            "2d",
+            "unet",
+            "cells",
+            "image-classification",
+            "tensorflow"
+        ],
+        "weight_formats": [
+            "tensorflow_saved_model_bundle"
+        ],
+        "runtime": "tf",
+        "authors": [
+            {
+                "name": "Smith, MB"
+            },
+            {
+                "name": "Herszterg, S"
+            },
+            {
+                "name": "Salbreux, G"
+            },
+            {
+                "name": "Vincent, JP"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/easy-going-sauropod/files/cover.png"
+        ]
+    },
+    "nice-peacock \ud83e\udd9a": {
+        "id": "nice-peacock",
+        "nickname": "nice-peacock",
+        "nickname_icon": "\ud83e\udd9a",
+        "type": "model",
+        "name": "EmbryoNet base model",
+        "description": "EmbryoNet Model by embryoNet Team",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/nice-peacock",
+        "version": "v0",
+        "created": "2025-07-01T22:52:37Z",
+        "sha256": "f8da317dc58c5f4db97518debbf99dc1c1dd80c9fc718a2e0007573c1a0b9d00",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/nice-peacock/files/rdf.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/nice-peacock/files/rdf.yaml?version=v0",
+        "tags": [
+            "classification",
+            "resnet-18",
+            "embryology",
+            "onnx",
+            "embryo",
+            "developmental-biology"
+        ],
+        "weight_formats": [
+            "onnx"
+        ],
+        "runtime": "onnx",
+        "authors": [
+            {
+                "name": "Daniel Capek"
+            },
+            {
+                "name": "Matvey Safroshkin"
+            },
+            {
+                "name": "Hernan Morales"
+            },
+            {
+                "name": "Grigory Arutyunov"
+            },
+            {
+                "name": "Nikan Toulany"
+            },
+            {
+                "name": "Patrick Mueller"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/nice-peacock/files/phenotypes_features.png"
+        ]
+    },
     "noisy-fish \ud83d\udc1f": {
         "id": "noisy-fish",
         "nickname": "noisy-fish",
@@ -989,6 +1442,50 @@
         ],
         "covers": [
             "https://hypha.aicell.io/bioimage-io/artifacts/organized-cricket/files/cover.png"
+        ]
+    },
+    "modest-octopus \ud83d\udc19": {
+        "id": "modest-octopus",
+        "nickname": "modest-octopus",
+        "nickname_icon": "\ud83d\udc19",
+        "type": "model",
+        "name": "StarDist Plant Nuclei 3D ResNet",
+        "description": "This widely applicable model is trained for 3D nuclei instance segmentation and with 3D nuclei images of Arabidopsis ovules with TO-PRO-3 stain. TO-PRO-3 nuclei stain detects double-stranded nucleic acids and hence can be a useful tool for nuclear DNA quantification and 3D volumetric nuclei extraction. This model is trained with dataset 1136, 1137, 1139, 1170 and validated with 1135.",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/modest-octopus",
+        "version": "v0",
+        "created": "2025-07-15T14:13:28Z",
+        "sha256": "0c90c22493ab05c76c90af85d3c316d797b4d10802e2804fd1231848b9af0e5f",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/modest-octopus/files/rdf.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/modest-octopus/files/rdf.yaml?version=v0",
+        "tags": [
+            "3d",
+            "resnet",
+            "stardist",
+            "tensorflow",
+            "segmentation",
+            "nucleus-segmentation",
+            "instance-segmentation",
+            "boundary-segmentation",
+            "confocal-microscopy",
+            "to-pro-3",
+            "nuclei",
+            "ovules",
+            "plant"
+        ],
+        "weight_formats": [
+            "tensorflow_saved_model_bundle"
+        ],
+        "runtime": "tf",
+        "authors": [
+            {
+                "name": "Qin Yu"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/modest-octopus/files/stardist_raw_and_segmentation.jpg",
+            "https://hypha.aicell.io/bioimage-io/artifacts/modest-octopus/files/stardist_raw_and_probability_lit.jpg",
+            "https://hypha.aicell.io/bioimage-io/artifacts/modest-octopus/files/stardist_raw.jpg"
         ]
     },
     "noisy-hedgehog \ud83e\udd94": {
@@ -1114,6 +1611,50 @@
         "covers": [
             "https://hypha.aicell.io/bioimage-io/artifacts/courteous-otter/files/cover1.png",
             "https://hypha.aicell.io/bioimage-io/artifacts/courteous-otter/files/cover2.png"
+        ]
+    },
+    "efficient-chipmunk \ud83d\udc3f": {
+        "id": "efficient-chipmunk",
+        "nickname": "efficient-chipmunk",
+        "nickname_icon": "\ud83d\udc3f",
+        "type": "model",
+        "name": "PlantSeg Plant Nuclei 3D UNet",
+        "description": "This widely applicable model is trained for 3D nuclei instance segmentation and with 3D nuclei images of Arabidopsis ovules with TO-PRO-3 stain. TO-PRO-3 nuclei stain detects double-stranded nucleic acids and hence can be a useful tool for nuclear DNA quantification and 3D volumetric nuclei extraction. This model is trained with dataset 1136, 1137, 1139, 1170 and validated with 1135. Patch size for this model during inference can be flexible.",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/efficient-chipmunk",
+        "version": "v0",
+        "created": "2025-07-01T22:52:31Z",
+        "sha256": "c49308177b4aca376d1ac4bb534aa9e807a732070593ef56f89b2d6970f25228",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/efficient-chipmunk/files/rdf.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/efficient-chipmunk/files/rdf.yaml?version=v0",
+        "tags": [
+            "3d",
+            "unet",
+            "pytorch",
+            "plantseg",
+            "segmentation",
+            "nucleus-segmentation",
+            "instance-segmentation",
+            "boundary-segmentation",
+            "confocal-microscopy",
+            "to-pro-3",
+            "nuclei",
+            "ovules",
+            "plant"
+        ],
+        "weight_formats": [
+            "pytorch_state_dict"
+        ],
+        "runtime": "torch",
+        "authors": [
+            {
+                "name": "Qin Yu"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/efficient-chipmunk/files/plantseg_raw_and_gasp_segmentation.jpg",
+            "https://hypha.aicell.io/bioimage-io/artifacts/efficient-chipmunk/files/plantseg_raw_and_probability_map.jpg",
+            "https://hypha.aicell.io/bioimage-io/artifacts/efficient-chipmunk/files/plantseg_raw.jpg"
         ]
     },
     "amiable-crocodile \ud83d\udc0a": {
@@ -3913,6 +4454,162 @@
             "https://hypha.aicell.io/bioimage-io/artifacts/heroic-otter/files/cover.png"
         ]
     },
+    "sincere-microbe \ud83e\udda0": {
+        "id": "sincere-microbe",
+        "nickname": "sincere-microbe",
+        "nickname_icon": "\ud83e\udda0",
+        "type": "model",
+        "name": "CHO mitotic rounding segmentation - brightfield - StarDist",
+        "description": "StarDist model trained to detect cell mitotic rounding in CHO cells imaged in live-cell brightfield microscopy.",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/sincere-microbe",
+        "version": "v0",
+        "created": "2025-07-01T22:41:52Z",
+        "sha256": "b5e166d2c52d805f87e40a91f756888d7c1553114cf7f732f5cfd51f6d7d1c41",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/sincere-microbe/files/rdf.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/sincere-microbe/files/rdf.yaml?version=v0",
+        "tags": [
+            "fluorescence-light-microscopy",
+            "whole-slide-imaging",
+            "other",
+            "2d",
+            "cells",
+            "nuclei",
+            "tensorflow",
+            "fiji",
+            "unet",
+            "instance-segmentation",
+            "object-detection",
+            "stardist"
+        ],
+        "weight_formats": [
+            "tensorflow_saved_model_bundle"
+        ],
+        "runtime": "tf",
+        "authors": [
+            {
+                "name": "Estibaliz G\u00f3mez de Mariscal"
+            },
+            {
+                "name": "Mario Del Rosario"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/sincere-microbe/files/cover.jpg",
+            "https://hypha.aicell.io/bioimage-io/artifacts/sincere-microbe/files/stardist_logo.jpg"
+        ]
+    },
+    "sympathetic-mosquito \ud83e\udd9f": {
+        "id": "sympathetic-mosquito",
+        "nickname": "sympathetic-mosquito",
+        "nickname_icon": "\ud83e\udd9f",
+        "type": "model",
+        "name": "TRUEFAD Myotube detection",
+        "description": "TRUEFAD Myotube detection is a model trained on 300 phase-contrast images of differentiated C2C12 with 17,000 myotubes underlined by hand. Images have been taken on four different cameras with an x10 magnification. Image width and height were scaled down to 512pixel",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/sympathetic-mosquito",
+        "version": "v0",
+        "created": "2025-07-01T22:41:50Z",
+        "sha256": "22e836fb343ebd750b5b314b1aa31bd0f0d75ab69f025c8bca6d167800ce2439",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/sympathetic-mosquito/files/rdf.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/sympathetic-mosquito/files/rdf.yaml?version=v0",
+        "tags": [
+            "zerocostdl4mic",
+            "deepimagej",
+            "segmentation",
+            "tem",
+            "unet"
+        ],
+        "weight_formats": [
+            "keras_hdf5",
+            "tensorflow_saved_model_bundle"
+        ],
+        "runtime": "tf",
+        "authors": [
+            {
+                "name": "BRUN Aurelien"
+            },
+            {
+                "name": " DENIS Philippe"
+            },
+            {
+                "name": " BARBE Caroline"
+            },
+            {
+                "name": " PINEL Alexandre"
+            },
+            {
+                "name": " MONTAURIER Christophe"
+            },
+            {
+                "name": " TOURON Julianne"
+            },
+            {
+                "name": " GUERRIER Lisa"
+            },
+            {
+                "name": " RAMBEAU Mathieu"
+            },
+            {
+                "name": " LE-BACQUER Olivier"
+            },
+            {
+                "name": " RIGAUDIERE Jean-Paul"
+            },
+            {
+                "name": " SALLES Jerome"
+            },
+            {
+                "name": " VOINEA Raluca"
+            },
+            {
+                "name": " COLLIN Marie-Laure"
+            },
+            {
+                "name": " GUEUGNEAU Marine"
+            },
+            {
+                "name": " CAPEL Frederic"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/sympathetic-mosquito/files/cover.png"
+        ]
+    },
+    "patient-swan \ud83e\udda2": {
+        "id": "patient-swan",
+        "nickname": "patient-swan",
+        "nickname_icon": "\ud83e\udda2",
+        "type": "model",
+        "name": "SpotMAX-AI",
+        "description": "U-Net 2D trained on images containing diffraction-limited fluorescent spots. The model is trained to return a boolean mask of spot areas.",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/patient-swan",
+        "version": "v0",
+        "created": "2025-07-01T22:41:48Z",
+        "sha256": "b7842a5ece717b2e236c215916f948e049df6f14a5c64dd1a9ebd4c0876b3405",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/patient-swan/files/rdf.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/patient-swan/files/rdf.yaml?version=v0",
+        "tags": [
+            "spot-detection",
+            "diffraction-limited-spots",
+            "pytorch",
+            "fluorescence-light-microscopy",
+            "spotmax"
+        ],
+        "weight_formats": [
+            "pytorch_state_dict"
+        ],
+        "runtime": "torch",
+        "authors": [
+            {
+                "name": "Francesco Padovani"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/patient-swan/files/cover.png"
+        ]
+    },
     "loving-monkey \ud83d\udc12": {
         "id": "loving-monkey",
         "nickname": "loving-monkey",
@@ -4029,6 +4726,47 @@
             "https://hypha.aicell.io/bioimage-io/artifacts/zestful-bug/files/cover.png"
         ]
     },
+    "beautiful-sheep \ud83d\udc11": {
+        "id": "beautiful-sheep",
+        "nickname": "beautiful-sheep",
+        "nickname_icon": "\ud83d\udc11",
+        "type": "model",
+        "name": "StarDist H E Nuclei Segmentation",
+        "description": "StarDist - Object Detection with Star-convex Shapes",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/beautiful-sheep",
+        "version": "v0",
+        "created": "2026-07-18T23:18:08Z",
+        "sha256": "89a23c110f9b21af14149f2d95ea7a39d67d25a148e64286217be9cc4ef3f5e8",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/beautiful-sheep/files/rdf.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/beautiful-sheep/files/rdf.yaml?version=v0",
+        "tags": [
+            "whole-slide-imaging",
+            "2d",
+            "nuclei",
+            "tensorflow",
+            "unet",
+            "instance-segmentation",
+            "object-detection",
+            "stardist"
+        ],
+        "weight_formats": [
+            "tensorflow_saved_model_bundle"
+        ],
+        "runtime": "tf",
+        "authors": [
+            {
+                "name": "Uwe Schmidt"
+            },
+            {
+                "name": "Martin Weigert"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/beautiful-sheep/files/stardist_logo.jpg",
+            "https://hypha.aicell.io/bioimage-io/artifacts/beautiful-sheep/files/example_histo.jpg"
+        ]
+    },
     "thoughtful-bug \ud83d\udc1b": {
         "id": "thoughtful-bug",
         "nickname": "thoughtful-bug",
@@ -4107,6 +4845,39 @@
         ],
         "covers": [
             "https://hypha.aicell.io/bioimage-io/artifacts/witty-whale/files/cover.png"
+        ]
+    },
+    "persistent-ladybird \ud83d\udc1e": {
+        "id": "persistent-ladybird",
+        "nickname": "persistent-ladybird",
+        "nickname_icon": "\ud83d\udc1e",
+        "type": "model",
+        "name": "CELLECT-1frame",
+        "description": "Pretrained CELLECT model for 3D  cell tracking and segmentation.",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/persistent-ladybird",
+        "version": "v0",
+        "created": "2026-07-18T23:18:14Z",
+        "sha256": "0ab4009c924b3c090eb18ab160d2b3db752ed0047d7ed5bfc4a6bfd74e3d74bf",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/persistent-ladybird/files/rdf.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/persistent-ladybird/files/rdf.yaml?version=v0",
+        "tags": [
+            "cell tracking",
+            "3D",
+            "microscopy",
+            "deep learning"
+        ],
+        "weight_formats": [
+            "torchscript"
+        ],
+        "runtime": "torch",
+        "authors": [
+            {
+                "name": "zzz333"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/persistent-ladybird/files/CELLECT.png"
         ]
     },
     "joyful-pig \ud83d\udc16": {
@@ -4471,6 +5242,40 @@
         ],
         "covers": [
             "https://hypha.aicell.io/bioimage-io/artifacts/greedy-deer/files/cover.png"
+        ]
+    },
+    "talkative-mouse \ud83d\udc01": {
+        "id": "talkative-mouse",
+        "nickname": "talkative-mouse",
+        "nickname_icon": "\ud83d\udc01",
+        "type": "model",
+        "name": "2D ResUNet++ for Filamentous Actin Segmentation",
+        "description": "FAST Unet++ actin segmentation model",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/talkative-mouse",
+        "version": "v0",
+        "created": "2026-03-03T16:00:18Z",
+        "sha256": "5ab84b2ef227e13004e3dbb1b11c0b1b4fcd5e2c01ea7e91e0dc4502a95219b0",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/talkative-mouse/files/rdf.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/talkative-mouse/files/rdf.yaml?version=v0",
+        "tags": [
+            "fluorescence-light-microscopy",
+            "actin-segmentation"
+        ],
+        "weight_formats": [
+            "pytorch_state_dict"
+        ],
+        "runtime": "torch",
+        "authors": [
+            {
+                "name": "Vineeth Aljapur"
+            },
+            {
+                "name": "Andrew R. Harris"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/talkative-mouse/files/cover.png"
         ]
     },
     "brave-monkey \ud83d\udc12": {
@@ -5091,6 +5896,58 @@
             "https://hypha.aicell.io/bioimage-io/artifacts/vain-shark/files/cover.png"
         ]
     },
+    "naked-rabbit ": {
+        "id": "naked-rabbit",
+        "nickname": "naked-rabbit",
+        "nickname_icon": "",
+        "type": "model",
+        "name": "U2OS concept LoRA-MoE (SAM 3)",
+        "description": "Concept-selectable instance segmentation of U2OS cells in brightfield microscopy. One shared SAM 3 backbone plus five LoRA experts \u2014 cells, adherent cells, non-viable cells, cytoplasm, nuclei \u2014 chosen by a single optional integer selector; returns one integer instance-label map. Research use.",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/naked-rabbit",
+        "version": "v0",
+        "created": "2026-09-04T18:41:14Z",
+        "sha256": "440a718df91ff243a3e581a42535e5cb3c676746c3569fcbb54c59a1faf56604",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/naked-rabbit/files/rdf.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/naked-rabbit/files/rdf.yaml?version=v0",
+        "tags": [
+            "instance-segmentation",
+            "segmentation",
+            "sam",
+            "sam3",
+            "lora",
+            "mixture-of-experts",
+            "brightfield",
+            "light-microscopy",
+            "u2os",
+            "cells",
+            "nuclei",
+            "cytoplasm",
+            "2d",
+            "pytorch"
+        ],
+        "weight_formats": [
+            "pytorch_state_dict"
+        ],
+        "runtime": "torch",
+        "authors": [
+            {
+                "name": "Simon Britzelli"
+            },
+            {
+                "name": "Nils Mechtel"
+            },
+            {
+                "name": "Hanzhao Zhang"
+            },
+            {
+                "name": "Wei Ouyang"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/naked-rabbit/files/cover.png"
+        ]
+    },
     "sneaky-panda \ud83d\udc3c": {
         "id": "sneaky-panda",
         "nickname": "sneaky-panda",
@@ -5134,6 +5991,134 @@
         ],
         "covers": [
             "https://hypha.aicell.io/bioimage-io/artifacts/sneaky-panda/files/meiotic_nuclei_segmentation_model_v1.png"
+        ]
+    },
+    "lively-shark ": {
+        "id": "lively-shark",
+        "nickname": "lively-shark",
+        "nickname_icon": "",
+        "type": "model",
+        "name": "KimmelNET - Zebrafish Embryo Age Prediction",
+        "description": "Predicts the age (hours post fertilisation) of individual zebrafish embryos from 2D brightfield microscopy images. A convolutional neural network that regresses a single continuous staging value.",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/lively-shark",
+        "version": "v0",
+        "created": "2026-10-05T08:03:32Z",
+        "sha256": "ca38458035ae38f7ed79ac7ce4e9bfb7fd1bb9f823c27ffd9dc4b4031324b49c",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/lively-shark/files/rdf.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/lively-shark/files/rdf.yaml?version=v0",
+        "tags": [
+            "brightfield",
+            "light-microscopy",
+            "zebrafish",
+            "embryo",
+            "staging",
+            "hpf",
+            "regression",
+            "developmental-biology",
+            "cnn",
+            "tensorflow",
+            "2d"
+        ],
+        "weight_formats": [
+            "tensorflow_saved_model_bundle"
+        ],
+        "runtime": "tf",
+        "authors": [
+            {
+                "name": "Rebecca A. Jones"
+            },
+            {
+                "name": "Matthew J. Renshaw"
+            },
+            {
+                "name": "David J. Barry"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/lively-shark/files/cover0.png"
+        ]
+    },
+    "gregarious-seashell \ud83d\udc1a": {
+        "id": "gregarious-seashell",
+        "nickname": "gregarious-seashell",
+        "nickname_icon": "\ud83d\udc1a",
+        "type": "model",
+        "name": "OC2-23 CARE digital expansion microscopy (3D)",
+        "description": "3D CARE UNet that restores in-vivo two-photon image stacks so that they resemble 4x expansion microscopy. Trained on synthetic low-resolution inputs simulated from expansion microscopy ground truth.",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/gregarious-seashell",
+        "version": "v0",
+        "created": "2026-10-09T15:58:13Z",
+        "sha256": "bdb91092a08beb03169d77fec843137e2f553d150e4797479b1a36cf891ff2da",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/gregarious-seashell/files/bioimageio.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/gregarious-seashell/files/bioimageio.yaml?version=v0",
+        "tags": [
+            "3d",
+            "fluorescence-light-microscopy",
+            "two-photon",
+            "image-restoration",
+            "super-resolution",
+            "care",
+            "tensorflow",
+            "ai4life"
+        ],
+        "weight_formats": [
+            "keras_hdf5",
+            "tensorflow_saved_model_bundle"
+        ],
+        "runtime": "tf",
+        "authors": [
+            {
+                "name": "Vera Galinova"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/gregarious-seashell/files/cover.png"
+        ]
+    },
+    "playful-boar \ud83d\udc17": {
+        "id": "playful-boar",
+        "nickname": "playful-boar",
+        "nickname_icon": "\ud83d\udc17",
+        "type": "model",
+        "name": "OC2-23 HDN digital expansion microscopy (3D)",
+        "description": "3D Hierarchical DivNoising (HDN) model that restores in-vivo two-photon image stacks so that they resemble 4x expansion microscopy. Trained supervised on synthetic low-resolution inputs simulated from expansion microscopy ground truth. Returns the MMSE over 15 posterior samples and the pixel-wise standard deviation as an uncertainty map.",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/playful-boar",
+        "version": "v0",
+        "created": "2026-10-09T15:59:15Z",
+        "sha256": "a13fc241b1a46de1769bcc6dbe6b4f561e7bab747c008bc324e60c5b1ae31fa2",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/playful-boar/files/bioimageio.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/playful-boar/files/bioimageio.yaml?version=v0",
+        "tags": [
+            "3d",
+            "fluorescence-light-microscopy",
+            "image-restoration",
+            "super-resolution",
+            "expansion-microscopy",
+            "hdn",
+            "vae",
+            "uncertainty",
+            "careamics",
+            "pytorch",
+            "ai4life"
+        ],
+        "weight_formats": [
+            "pytorch_state_dict"
+        ],
+        "runtime": "torch",
+        "authors": [
+            {
+                "name": "Vera Galinova"
+            },
+            {
+                "name": "Ekin Reyhan"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/playful-boar/files/cover_mmse.png",
+            "https://hypha.aicell.io/bioimage-io/artifacts/playful-boar/files/cover_uncertainty.png"
         ]
     },
     "elegant-leopard \ud83d\udc06": {
@@ -5862,6 +6847,45 @@
         ],
         "covers": [
             "https://hypha.aicell.io/bioimage-io/artifacts/brave-hedgehog/files/cover.png"
+        ]
+    },
+    "gorgeous-eagle \ud83e\udd85": {
+        "id": "gorgeous-eagle",
+        "nickname": "gorgeous-eagle",
+        "nickname_icon": "\ud83e\udd85",
+        "type": "model",
+        "name": "SynapseNet Cristae - Electron Tomography",
+        "description": "3D U-Net from SynapseNet that predicts mitochondrial cristae foreground and boundary probabilities in electron tomograms at a voxel size of 1.74 nm, given the tomogram and a mitochondria mask.",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/gorgeous-eagle",
+        "version": "v0",
+        "created": "2026-11-26T13:46:56Z",
+        "sha256": "6cc575decf70011acfcec71fafc63e70fc4b72d86f72350a020e22ff8cb41f2c",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/gorgeous-eagle/files/rdf.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/gorgeous-eagle/files/rdf.yaml?version=v0",
+        "tags": [
+            "synapsenet",
+            "electron-microscopy",
+            "segmentation",
+            "unet",
+            "pytorch",
+            "3d",
+            "mitochondria",
+            "electron-tomography",
+            "cristae"
+        ],
+        "weight_formats": [
+            "pytorch_state_dict",
+            "torchscript"
+        ],
+        "runtime": "torch",
+        "authors": [
+            {
+                "name": "Luca Freckmann"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/gorgeous-eagle/files/cover.png"
         ]
     },
     "affable-zebra \ud83e\udd93": {
