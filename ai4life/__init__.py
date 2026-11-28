@@ -35,6 +35,7 @@ from bioimageio.spec.model import v0_5
 from bioimageio.core.digest_spec import (
     get_member_ids,
     create_sample_for_model,
+    get_test_input_sample,
 )
 
 from ai4life import config
@@ -227,10 +228,8 @@ def _predict_in_tf_environment(model_name, sample, blocksize_parameter):
                 # ValueError keeps the blocked-prediction fallback in
                 # predict() working.
                 if error["type"] == "ValueError":
-                    kind = ValueError
-                else:
-                    kind = RuntimeError
-                raise kind(f"{error['type']}: {error['message']}")
+                    raise ValueError(error["message"])
+                raise RuntimeError(f"{error['type']}: {error['message']}")
             raise RuntimeError(
                 "The TensorFlow runner failed (exit code "
                 f"{process.returncode}): {process.stderr[-500:]}"
@@ -247,6 +246,29 @@ def _predict_in_tf_environment(model_name, sample, blocksize_parameter):
                 for member_id, spec in outputs.items()
             }
         )
+
+
+def _fill_missing_inputs(model, input_ids, input_data):
+    """Give required inputs that the user did not provide a value.
+
+    Some models need inputs besides the image (e.g. nice-peacock's
+    ``t_for_conv`` and ``t_for_fc``), which the form cannot ask for. Their
+    test tensors from the model description are used instead.
+    """
+    missing = [
+        member_id
+        for member_id, ipt in zip(input_ids, model.inputs)
+        if member_id not in input_data and not getattr(ipt, "optional", False)
+    ]
+    if not missing:
+        return
+    test_sample = get_test_input_sample(model)
+    for member_id in missing:
+        logger.warning(
+            "No value given for input '%s': using its test tensor.",
+            member_id,
+        )
+        input_data[member_id] = test_sample.members[member_id]
 
 
 def _run_prediction(model_name, model, sample, blocksize_parameter=None):
@@ -408,6 +430,7 @@ def predict(model_name, **options):
 
                     # Update the input data
                     input_data["mask_prompts"] = mask_prompts
+            _fill_missing_inputs(model, input_ids, input_data)
             sample = create_sample_for_model(
                 model, inputs=input_data, sample_id="sample_"
             )

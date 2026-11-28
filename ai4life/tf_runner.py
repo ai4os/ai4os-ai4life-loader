@@ -40,7 +40,16 @@ def _predict(source, work_dir):
         source, format_version="0.5", perform_io_checks=False
     )
     if type(model).__name__ == "InvalidDescr":
-        raise ValueError(f"Invalid model description: {source}")
+        summary = model.validation_summary
+        print(summary.format(), file=sys.stderr)
+        errors = [
+            f"{'.'.join(map(str, error.loc))}: {error.msg}"
+            for error in summary.errors[:3]
+        ]
+        raise ValueError(
+            "Invalid model description"
+            + (f" ({'; '.join(errors)})" if errors else f": {source}")
+        )
 
     inputs = {
         member_id: Tensor.from_numpy(
