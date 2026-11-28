@@ -24,6 +24,7 @@
             "pytorch_state_dict",
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Constantin Pape"
@@ -61,6 +62,7 @@
             "pytorch_state_dict",
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Constantin Pape"
@@ -68,6 +70,41 @@
         ],
         "covers": [
             "https://hypha.aicell.io/bioimage-io/artifacts/impartial-shrimp/files/cover.png"
+        ]
+    },
+    "polite-pig \ud83d\udc16": {
+        "id": "polite-pig",
+        "nickname": "polite-pig",
+        "nickname_icon": "\ud83d\udc16",
+        "type": "model",
+        "name": "HPA Bestfitting Densenet",
+        "description": "The winning model of HPA image classification 2019 by Bestfitting",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/polite-pig",
+        "version": "v0",
+        "created": "2025-07-01T22:52:42Z",
+        "sha256": "60b5d4b4eb373b58fdd26da737f66027414bea23f6180f7e23ae11afb749a8d6",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/polite-pig/files/rdf.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/polite-pig/files/rdf.yaml?version=v0",
+        "tags": [
+            "classification",
+            "densenet-121",
+            "hpa",
+            "onnx",
+            "cells",
+            "protein-localization"
+        ],
+        "weight_formats": [
+            "onnx"
+        ],
+        "runtime": "onnx",
+        "authors": [
+            {
+                "name": "Shubin Dai"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/polite-pig/files/bestfitting-densenet-diagram.png"
         ]
     },
     "joyful-deer \ud83e\udd8c": {
@@ -103,6 +140,7 @@
             "pytorch_state_dict",
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Julian Hennies"
@@ -146,6 +184,7 @@
             "pytorch_state_dict",
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Lorenzo Cerrone"
@@ -186,6 +225,7 @@
             "pytorch_state_dict",
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Fynn Beuttenmueller"
@@ -220,6 +260,7 @@
         "weight_formats": [
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Iv\u00e1n Hidalgo-Cenalmor"
@@ -256,6 +297,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "CAREamics authors"
@@ -291,6 +333,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "CAREamics authors"
@@ -326,6 +369,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "CAREamics authors"
@@ -357,6 +401,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Mehdi Seifi"
@@ -391,6 +436,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Vera Galinova"
@@ -428,6 +474,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Mehdi Seifi"
@@ -458,6 +505,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Mehdi Seifi"
@@ -488,6 +536,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Anwai Archit"
@@ -521,6 +570,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Anwai Archit"
@@ -554,6 +604,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Anwai Archit"
@@ -587,6 +638,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Anwai Archit"
@@ -620,6 +672,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Anwai Archit"
@@ -653,6 +706,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Anwai Archit"
@@ -695,6 +749,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Abhishek Bhardwaj"
@@ -732,6 +787,7 @@
             "pytorch_state_dict",
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Qin Yu"
@@ -769,6 +825,7 @@
         "weight_formats": [
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Matthew Aquilina"
@@ -806,6 +863,7 @@
         "weight_formats": [
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Matthew Aquilina"
@@ -843,6 +901,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -880,6 +939,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -917,6 +977,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -953,6 +1014,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -986,6 +1048,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Damian Dalle Nogare"
@@ -1025,6 +1088,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -1061,6 +1125,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -1095,6 +1160,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Vera Galinova"
@@ -1134,6 +1200,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -1170,6 +1237,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -1206,6 +1274,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -1242,6 +1311,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -1278,6 +1348,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -1314,6 +1385,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -1352,6 +1424,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -1390,6 +1463,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -1428,6 +1502,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -1466,6 +1541,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -1504,6 +1580,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -1542,6 +1619,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -1580,6 +1658,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -1618,6 +1697,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -1653,6 +1733,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -1688,6 +1769,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -1723,6 +1805,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -1758,6 +1841,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -1793,6 +1877,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -1828,6 +1913,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -1863,6 +1949,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -1898,6 +1985,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -1933,6 +2021,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -1968,6 +2057,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -2003,6 +2093,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -2039,6 +2130,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -2075,6 +2167,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -2111,6 +2204,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -2146,6 +2240,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -2182,6 +2277,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -2219,6 +2315,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -2255,6 +2352,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -2290,6 +2388,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "CAREamics authors"
@@ -2326,6 +2425,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "CAREamics authors"
@@ -2364,6 +2464,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -2399,6 +2500,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -2434,6 +2536,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -2469,6 +2572,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -2504,6 +2608,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -2511,6 +2616,40 @@
         ],
         "covers": [
             "https://hypha.aicell.io/bioimage-io/artifacts/heroic-otter/files/cover.png"
+        ]
+    },
+    "patient-swan \ud83e\udda2": {
+        "id": "patient-swan",
+        "nickname": "patient-swan",
+        "nickname_icon": "\ud83e\udda2",
+        "type": "model",
+        "name": "SpotMAX-AI",
+        "description": "U-Net 2D trained on images containing diffraction-limited fluorescent spots. The model is trained to return a boolean mask of spot areas.",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/patient-swan",
+        "version": "v0",
+        "created": "2025-07-01T22:41:48Z",
+        "sha256": "b7842a5ece717b2e236c215916f948e049df6f14a5c64dd1a9ebd4c0876b3405",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/patient-swan/files/rdf.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/patient-swan/files/rdf.yaml?version=v0",
+        "tags": [
+            "spot-detection",
+            "diffraction-limited-spots",
+            "pytorch",
+            "fluorescence-light-microscopy",
+            "spotmax"
+        ],
+        "weight_formats": [
+            "pytorch_state_dict"
+        ],
+        "runtime": "torch",
+        "authors": [
+            {
+                "name": "Francesco Padovani"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/patient-swan/files/cover.png"
         ]
     },
     "loving-monkey \ud83d\udc12": {
@@ -2539,6 +2678,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -2581,6 +2721,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -2617,6 +2758,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -2650,6 +2792,7 @@
         "weight_formats": [
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Vera Galinova"
@@ -2663,6 +2806,46 @@
         ],
         "covers": [
             "https://hypha.aicell.io/bioimage-io/artifacts/thoughtful-bug/files/cover.png"
+        ]
+    },
+    "witty-whale \ud83d\udc33": {
+        "id": "witty-whale",
+        "nickname": "witty-whale",
+        "nickname_icon": "\ud83d\udc33",
+        "type": "model",
+        "name": "OC1 Project 74 Leaf segmentation with detectron2",
+        "description": "Leaf plant segmentation",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/witty-whale",
+        "version": "v0",
+        "created": "2025-07-24T18:45:39Z",
+        "sha256": "f8622690eeff218f66943f16e309922189bd0095fefcc9f79c33045fb5a66ad0",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/witty-whale/files/rdf.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/witty-whale/files/rdf.yaml?version=v0",
+        "tags": [
+            "Instance segmentation",
+            "Plants",
+            "2D",
+            "RGB",
+            "Detectron2"
+        ],
+        "weight_formats": [
+            "onnx"
+        ],
+        "runtime": "onnx",
+        "authors": [
+            {
+                "name": "Vera Galinova"
+            },
+            {
+                "name": "Mehdi Seifi"
+            },
+            {
+                "name": "Sofia Bengoa Luoni"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/witty-whale/files/cover.png"
         ]
     },
     "dazzling-blowfish \ud83d\udc21": {
@@ -2692,6 +2875,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -2723,6 +2907,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Mehdi Seifi"
@@ -2757,6 +2942,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Mehdi Seifi"
@@ -2791,6 +2977,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Mehdi Seifi"
@@ -2825,6 +3012,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Mehdi Seifi"
@@ -2859,6 +3047,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Mehdi Seifi"
@@ -2902,6 +3091,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -2942,6 +3132,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -2949,6 +3140,40 @@
         ],
         "covers": [
             "https://hypha.aicell.io/bioimage-io/artifacts/greedy-deer/files/cover.png"
+        ]
+    },
+    "talkative-mouse \ud83d\udc01": {
+        "id": "talkative-mouse",
+        "nickname": "talkative-mouse",
+        "nickname_icon": "\ud83d\udc01",
+        "type": "model",
+        "name": "2D ResUNet++ for Filamentous Actin Segmentation",
+        "description": "FAST Unet++ actin segmentation model",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/talkative-mouse",
+        "version": "v0",
+        "created": "2026-03-03T16:00:18Z",
+        "sha256": "5ab84b2ef227e13004e3dbb1b11c0b1b4fcd5e2c01ea7e91e0dc4502a95219b0",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/talkative-mouse/files/rdf.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/talkative-mouse/files/rdf.yaml?version=v0",
+        "tags": [
+            "fluorescence-light-microscopy",
+            "actin-segmentation"
+        ],
+        "weight_formats": [
+            "pytorch_state_dict"
+        ],
+        "runtime": "torch",
+        "authors": [
+            {
+                "name": "Vineeth Aljapur"
+            },
+            {
+                "name": "Andrew R. Harris"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/talkative-mouse/files/cover.png"
         ]
     },
     "brave-monkey \ud83d\udc12": {
@@ -2971,6 +3196,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Vineeth Aljapur"
@@ -3008,6 +3234,7 @@
             "pytorch_state_dict",
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Constantin Pape"
@@ -3040,6 +3267,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Vineeth Aljapur"
@@ -3081,6 +3309,7 @@
         "weight_formats": [
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Kai Zhang"
@@ -3118,6 +3347,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -3155,6 +3385,7 @@
         "weight_formats": [
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Thusheera Kumarasekara"
@@ -3191,6 +3422,7 @@
         "weight_formats": [
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Thusheera Kumarasekara"
@@ -3239,6 +3471,7 @@
         "weight_formats": [
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Guillermo Rey-Paniagua"
@@ -3287,6 +3520,7 @@
         "weight_formats": [
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Guillermo Rey-Paniagua"
@@ -3337,6 +3571,7 @@
         "weight_formats": [
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Guillermo Rey-Paniagua"
@@ -3385,6 +3620,7 @@
         "weight_formats": [
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Guillermo Rey-Paniagua"
@@ -3424,6 +3660,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco Barranco"
@@ -3464,6 +3701,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Guillermo Rey-Paniagua"
@@ -3505,6 +3743,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Guillermo Rey-Paniagua"
@@ -3545,6 +3784,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Florian Meyer"
@@ -3552,6 +3792,58 @@
         ],
         "covers": [
             "https://hypha.aicell.io/bioimage-io/artifacts/vain-shark/files/cover.png"
+        ]
+    },
+    "naked-rabbit ": {
+        "id": "naked-rabbit",
+        "nickname": "naked-rabbit",
+        "nickname_icon": "",
+        "type": "model",
+        "name": "U2OS concept LoRA-MoE (SAM 3)",
+        "description": "Concept-selectable instance segmentation of U2OS cells in brightfield microscopy. One shared SAM 3 backbone plus five LoRA experts \u2014 cells, adherent cells, non-viable cells, cytoplasm, nuclei \u2014 chosen by a single optional integer selector; returns one integer instance-label map. Research use.",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/naked-rabbit",
+        "version": "v0",
+        "created": "2026-09-04T18:41:14Z",
+        "sha256": "440a718df91ff243a3e581a42535e5cb3c676746c3569fcbb54c59a1faf56604",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/naked-rabbit/files/rdf.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/naked-rabbit/files/rdf.yaml?version=v0",
+        "tags": [
+            "instance-segmentation",
+            "segmentation",
+            "sam",
+            "sam3",
+            "lora",
+            "mixture-of-experts",
+            "brightfield",
+            "light-microscopy",
+            "u2os",
+            "cells",
+            "nuclei",
+            "cytoplasm",
+            "2d",
+            "pytorch"
+        ],
+        "weight_formats": [
+            "pytorch_state_dict"
+        ],
+        "runtime": "torch",
+        "authors": [
+            {
+                "name": "Simon Britzelli"
+            },
+            {
+                "name": "Nils Mechtel"
+            },
+            {
+                "name": "Hanzhao Zhang"
+            },
+            {
+                "name": "Wei Ouyang"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/naked-rabbit/files/cover.png"
         ]
     },
     "sneaky-panda \ud83d\udc3c": {
@@ -3583,6 +3875,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Carlos M. Rodriguez-Reza"
@@ -3596,6 +3889,134 @@
         ],
         "covers": [
             "https://hypha.aicell.io/bioimage-io/artifacts/sneaky-panda/files/meiotic_nuclei_segmentation_model_v1.png"
+        ]
+    },
+    "lively-shark ": {
+        "id": "lively-shark",
+        "nickname": "lively-shark",
+        "nickname_icon": "",
+        "type": "model",
+        "name": "KimmelNET - Zebrafish Embryo Age Prediction",
+        "description": "Predicts the age (hours post fertilisation) of individual zebrafish embryos from 2D brightfield microscopy images. A convolutional neural network that regresses a single continuous staging value.",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/lively-shark",
+        "version": "v0",
+        "created": "2026-10-05T08:03:32Z",
+        "sha256": "ca38458035ae38f7ed79ac7ce4e9bfb7fd1bb9f823c27ffd9dc4b4031324b49c",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/lively-shark/files/rdf.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/lively-shark/files/rdf.yaml?version=v0",
+        "tags": [
+            "brightfield",
+            "light-microscopy",
+            "zebrafish",
+            "embryo",
+            "staging",
+            "hpf",
+            "regression",
+            "developmental-biology",
+            "cnn",
+            "tensorflow",
+            "2d"
+        ],
+        "weight_formats": [
+            "tensorflow_saved_model_bundle"
+        ],
+        "runtime": "tf",
+        "authors": [
+            {
+                "name": "Rebecca A. Jones"
+            },
+            {
+                "name": "Matthew J. Renshaw"
+            },
+            {
+                "name": "David J. Barry"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/lively-shark/files/cover0.png"
+        ]
+    },
+    "gregarious-seashell \ud83d\udc1a": {
+        "id": "gregarious-seashell",
+        "nickname": "gregarious-seashell",
+        "nickname_icon": "\ud83d\udc1a",
+        "type": "model",
+        "name": "OC2-23 CARE digital expansion microscopy (3D)",
+        "description": "3D CARE UNet that restores in-vivo two-photon image stacks so that they resemble 4x expansion microscopy. Trained on synthetic low-resolution inputs simulated from expansion microscopy ground truth.",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/gregarious-seashell",
+        "version": "v0",
+        "created": "2026-10-09T15:58:13Z",
+        "sha256": "bdb91092a08beb03169d77fec843137e2f553d150e4797479b1a36cf891ff2da",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/gregarious-seashell/files/bioimageio.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/gregarious-seashell/files/bioimageio.yaml?version=v0",
+        "tags": [
+            "3d",
+            "fluorescence-light-microscopy",
+            "two-photon",
+            "image-restoration",
+            "super-resolution",
+            "care",
+            "tensorflow",
+            "ai4life"
+        ],
+        "weight_formats": [
+            "keras_hdf5",
+            "tensorflow_saved_model_bundle"
+        ],
+        "runtime": "tf",
+        "authors": [
+            {
+                "name": "Vera Galinova"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/gregarious-seashell/files/cover.png"
+        ]
+    },
+    "playful-boar \ud83d\udc17": {
+        "id": "playful-boar",
+        "nickname": "playful-boar",
+        "nickname_icon": "\ud83d\udc17",
+        "type": "model",
+        "name": "OC2-23 HDN digital expansion microscopy (3D)",
+        "description": "3D Hierarchical DivNoising (HDN) model that restores in-vivo two-photon image stacks so that they resemble 4x expansion microscopy. Trained supervised on synthetic low-resolution inputs simulated from expansion microscopy ground truth. Returns the MMSE over 15 posterior samples and the pixel-wise standard deviation as an uncertainty map.",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/playful-boar",
+        "version": "v0",
+        "created": "2026-10-09T15:59:15Z",
+        "sha256": "a13fc241b1a46de1769bcc6dbe6b4f561e7bab747c008bc324e60c5b1ae31fa2",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/playful-boar/files/bioimageio.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/playful-boar/files/bioimageio.yaml?version=v0",
+        "tags": [
+            "3d",
+            "fluorescence-light-microscopy",
+            "image-restoration",
+            "super-resolution",
+            "expansion-microscopy",
+            "hdn",
+            "vae",
+            "uncertainty",
+            "careamics",
+            "pytorch",
+            "ai4life"
+        ],
+        "weight_formats": [
+            "pytorch_state_dict"
+        ],
+        "runtime": "torch",
+        "authors": [
+            {
+                "name": "Vera Galinova"
+            },
+            {
+                "name": "Ekin Reyhan"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/playful-boar/files/cover_mmse.png",
+            "https://hypha.aicell.io/bioimage-io/artifacts/playful-boar/files/cover_uncertainty.png"
         ]
     },
     "elegant-leopard \ud83d\udc06": {
@@ -3627,6 +4048,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Vera Galinova"
@@ -3668,6 +4090,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Mehdi Seifi"
@@ -3709,6 +4132,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Lennart Roos"
@@ -3781,6 +4205,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Lennart Roos"
@@ -3850,6 +4275,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Lennart Roos"
@@ -3922,6 +4348,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Lennart Roos"
@@ -3996,6 +4423,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Lennart Roos"
@@ -4066,6 +4494,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -4106,6 +4535,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -4146,6 +4576,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -4186,6 +4617,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -4226,6 +4658,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -4266,6 +4699,7 @@
         "weight_formats": [
             "pytorch_state_dict"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Daniel Franco-Barranco"
@@ -4303,6 +4737,7 @@
             "pytorch_state_dict",
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Luca Freckmann"
@@ -4310,6 +4745,45 @@
         ],
         "covers": [
             "https://hypha.aicell.io/bioimage-io/artifacts/brave-hedgehog/files/cover.png"
+        ]
+    },
+    "gorgeous-eagle \ud83e\udd85": {
+        "id": "gorgeous-eagle",
+        "nickname": "gorgeous-eagle",
+        "nickname_icon": "\ud83e\udd85",
+        "type": "model",
+        "name": "SynapseNet Cristae - Electron Tomography",
+        "description": "3D U-Net from SynapseNet that predicts mitochondrial cristae foreground and boundary probabilities in electron tomograms at a voxel size of 1.74 nm, given the tomogram and a mitochondria mask.",
+        "format_version": "0.5.12",
+        "collection_id": "bioimage-io/gorgeous-eagle",
+        "version": "v0",
+        "created": "2026-11-26T13:46:56Z",
+        "sha256": "6cc575decf70011acfcec71fafc63e70fc4b72d86f72350a020e22ff8cb41f2c",
+        "source": "https://hypha.aicell.io/bioimage-io/artifacts/gorgeous-eagle/files/rdf.yaml?version=v0",
+        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/gorgeous-eagle/files/rdf.yaml?version=v0",
+        "tags": [
+            "synapsenet",
+            "electron-microscopy",
+            "segmentation",
+            "unet",
+            "pytorch",
+            "3d",
+            "mitochondria",
+            "electron-tomography",
+            "cristae"
+        ],
+        "weight_formats": [
+            "pytorch_state_dict",
+            "torchscript"
+        ],
+        "runtime": "torch",
+        "authors": [
+            {
+                "name": "Luca Freckmann"
+            }
+        ],
+        "covers": [
+            "https://hypha.aicell.io/bioimage-io/artifacts/gorgeous-eagle/files/cover.png"
         ]
     },
     "affable-zebra \ud83e\udd93": {
@@ -4341,6 +4815,7 @@
             "pytorch_state_dict",
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Luca Freckmann"
@@ -4379,6 +4854,7 @@
             "pytorch_state_dict",
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Sarah Muth"
@@ -4418,6 +4894,7 @@
             "pytorch_state_dict",
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Sarah Muth"
@@ -4456,6 +4933,7 @@
             "pytorch_state_dict",
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Sarah Muth"
@@ -4495,6 +4973,7 @@
             "pytorch_state_dict",
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Sarah Muth"
@@ -4535,6 +5014,7 @@
             "pytorch_state_dict",
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Sarah Muth"
@@ -4575,6 +5055,7 @@
             "pytorch_state_dict",
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Sarah Muth"
@@ -4615,6 +5096,7 @@
             "pytorch_state_dict",
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Sarah Muth"
@@ -4654,6 +5136,7 @@
             "pytorch_state_dict",
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Sarah Muth"
@@ -4695,6 +5178,7 @@
             "pytorch_state_dict",
             "torchscript"
         ],
+        "runtime": "torch",
         "authors": [
             {
                 "name": "Sarah Muth"

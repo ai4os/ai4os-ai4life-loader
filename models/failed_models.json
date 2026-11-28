@@ -179,15 +179,6 @@
     "version": "v0",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/greedy-shark/files/rdf.yaml?version=v0"
   },
-  "gregarious-seashell": {
-    "status": "not supported",
-    "stage": "filter",
-    "reason": "weight formats: keras_hdf5, tensorflow_saved_model_bundle (supported: torchscript, pytorch_state_dict)",
-    "checked": "2026-11-28",
-    "loader_version": "0.0.1",
-    "version": "v0",
-    "source": "https://hypha.aicell.io/bioimage-io/artifacts/gregarious-seashell/files/bioimageio.yaml?version=v0"
-  },
   "hiding-blowfish": {
     "status": "not supported",
     "stage": "filter",
@@ -259,15 +250,6 @@
     "loader_version": "0.0.1",
     "version": "v0",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/laid-back-lobster/files/rdf.yaml?version=v0"
-  },
-  "lively-shark": {
-    "status": "not supported",
-    "stage": "filter",
-    "reason": "weight formats: tensorflow_saved_model_bundle (supported: torchscript, pytorch_state_dict)",
-    "checked": "2026-11-28",
-    "loader_version": "0.0.1",
-    "version": "v0",
-    "source": "https://hypha.aicell.io/bioimage-io/artifacts/lively-shark/files/rdf.yaml?version=v0"
   },
   "loyal-parrot": {
     "status": "not supported",
@@ -422,15 +404,6 @@
     "version": "v0",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/placid-llama/files/rdf.yaml?version=v0"
   },
-  "polite-pig": {
-    "status": "not supported",
-    "stage": "filter",
-    "reason": "weight formats: onnx (supported: torchscript, pytorch_state_dict)",
-    "checked": "2026-11-28",
-    "loader_version": "0.0.1",
-    "version": "v0",
-    "source": "https://hypha.aicell.io/bioimage-io/artifacts/polite-pig/files/rdf.yaml?version=v0"
-  },
   "powerful-chipmunk": {
     "status": "not supported",
     "stage": "filter",
@@ -511,14 +484,5 @@
     "loader_version": "0.0.1",
     "version": "v0",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/willing-hedgehog/files/rdf.yaml?version=v0"
-  },
-  "witty-whale": {
-    "status": "not supported",
-    "stage": "filter",
-    "reason": "weight formats: onnx (supported: torchscript, pytorch_state_dict)",
-    "checked": "2026-11-28",
-    "loader_version": "0.0.1",
-    "version": "v0",
-    "source": "https://hypha.aicell.io/bioimage-io/artifacts/witty-whale/files/rdf.yaml?version=v0"
   }
 }
