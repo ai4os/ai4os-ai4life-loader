@@ -192,7 +192,7 @@
   "gregarious-seashell": {
     "status": "failed",
     "stage": "prediction test",
-    "reason": "RuntimeError: This model needs the TensorFlow environment, but its Python was not found at /opt/tf-env/bin/python (AI4LIFE_TF_PYTHON). Install requirements-tf.txt in a separate virtual environment.",
+    "reason": "ValueError: ValueError: Invalid model description: https://hypha.aicell.io/bioimage-io/artifacts/gregarious-seashell/files/bioimageio.yaml?version=v0",
     "checked": "2026-11-28",
     "loader_version": "0.0.1",
     "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/35",
@@ -274,9 +274,10 @@
   "lively-shark": {
     "status": "failed",
     "stage": "prediction test",
-    "reason": "RuntimeError: This model needs the TensorFlow environment, but its Python was not found at /opt/tf-env/bin/python (AI4LIFE_TF_PYTHON). Install requirements-tf.txt in a separate virtual environment.",
+    "reason": "ValueError: ValueError: Invalid model description: https://hypha.aicell.io/bioimage-io/artifacts/lively-shark/files/rdf.yaml?version=v0",
     "checked": "2026-11-28",
     "loader_version": "0.0.1",
+    "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/36",
     "version": "v0",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/lively-shark/files/rdf.yaml?version=v0"
   },
