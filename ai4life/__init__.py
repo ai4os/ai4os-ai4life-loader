@@ -18,7 +18,7 @@ import inspect
 import copy
 import json
 import logging
-import subprocess
+import subprocess  # nosec B404 - only runs the bundled TF runner
 import sys
 import types
 import numpy as np
@@ -213,7 +213,8 @@ def _predict_in_tf_environment(model_name, sample, blocksize_parameter):
             )
 
         env = dict(os.environ, TF_FORCE_GPU_ALLOW_GROWTH="true")
-        process = subprocess.run(
+        # Fixed command (configured Python + bundled script), no shell.
+        process = subprocess.run(  # nosec B603
             [config.TF_PYTHON, _TF_RUNNER, str(source), work_dir],
             env=env,
             capture_output=True,

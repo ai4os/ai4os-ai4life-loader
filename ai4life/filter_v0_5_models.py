@@ -126,7 +126,10 @@ def _bioimageio_inference_status(nickname, timeout=30):
     report (e.g. ``"passed"``), or None if it cannot be read."""
     url = TEST_REPORT_URL.format(id=nickname)
     try:
-        with urllib.request.urlopen(url, timeout=timeout) as response:
+        # The URL is built from the fixed https TEST_REPORT_URL.
+        with urllib.request.urlopen(  # nosec B310
+            url, timeout=timeout
+        ) as response:
             report = json.load(response)
     except Exception as e:
         print(f"No BioImage.IO test report for {nickname}: {e}")
