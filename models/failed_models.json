@@ -3,7 +3,7 @@
     "status": "not supported",
     "stage": "filter",
     "reason": "TensorFlow model whose BioImage.IO inference check is 'failed' (see https://hypha.aicell.io/bioimage-io/artifacts/test-report-committed-turkey/files/published/test_report.json)",
-    "checked": "2026-11-28",
+    "checked": "2026-11-29",
     "loader_version": "0.0.1",
     "version": "v0",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/committed-turkey/files/rdf.yaml?version=v0"
@@ -12,7 +12,7 @@
     "status": "failed",
     "stage": "filter",
     "reason": "invalid model description (after updating to v0.5)",
-    "checked": "2026-11-28",
+    "checked": "2026-11-29",
     "loader_version": "0.0.1",
     "version": "v0",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/dynamic-t-rex/files/rdf.yaml?version=v0"
@@ -51,7 +51,7 @@
     "status": "not supported",
     "stage": "filter",
     "reason": "TensorFlow model whose BioImage.IO inference check is 'failed' (see https://hypha.aicell.io/bioimage-io/artifacts/test-report-impartial-shark/files/published/test_report.json)",
-    "checked": "2026-11-28",
+    "checked": "2026-11-29",
     "loader_version": "0.0.1",
     "version": "v0",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/impartial-shark/files/rdf.yaml?version=v0"
@@ -60,7 +60,7 @@
     "status": "failed",
     "stage": "filter",
     "reason": "invalid model description (after updating to v0.5)",
-    "checked": "2026-11-28",
+    "checked": "2026-11-29",
     "loader_version": "0.0.1",
     "version": "v0",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/modest-spider/files/rdf.yaml?version=v0"
