@@ -170,6 +170,16 @@
     "version": "v0",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/funny-butterfly/files/rdf.yaml?version=v0"
   },
+  "gorgeous-eagle": {
+    "status": "failed",
+    "stage": "prediction test",
+    "reason": "NotImplementedError: Can't handle axes like 'size=SizeReference(tensor_id='raw', axis_id='z', offset=0) id='z' description='' type='space' unit=None scale=1.0 concatenable=False' yet",
+    "checked": "2026-11-29",
+    "loader_version": "0.0.1",
+    "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/34",
+    "version": "v0",
+    "source": "https://hypha.aicell.io/bioimage-io/artifacts/gorgeous-eagle/files/rdf.yaml?version=v0"
+  },
   "greedy-shark": {
     "status": "not supported",
     "stage": "filter",
@@ -323,6 +333,16 @@
     "version": "v0",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/naked-microbe/files/rdf.yaml?version=v0"
   },
+  "naked-rabbit": {
+    "status": "failed",
+    "stage": "prediction test",
+    "reason": "ModuleNotFoundError(\"No module named 'sam3'\") [single exception in ExceptionGroup]",
+    "checked": "2026-11-29",
+    "loader_version": "0.0.1",
+    "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/26",
+    "version": "v0",
+    "source": "https://hypha.aicell.io/bioimage-io/artifacts/naked-rabbit/files/rdf.yaml?version=v0"
+  },
   "nice-peacock": {
     "status": "not supported",
     "stage": "filter",
@@ -386,6 +406,16 @@
     "version": "v0",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/passionate-t-rex/files/rdf.yaml?version=v0"
   },
+  "patient-swan": {
+    "status": "failed",
+    "stage": "prediction test",
+    "reason": "TypeError(\"Model.load_state_dict() got an unexpected keyword argument 'strict'\") [single exception in ExceptionGroup]",
+    "checked": "2026-11-29",
+    "loader_version": "0.0.1",
+    "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/27",
+    "version": "v0",
+    "source": "https://hypha.aicell.io/bioimage-io/artifacts/patient-swan/files/rdf.yaml?version=v0"
+  },
   "persistent-ladybird": {
     "status": "not supported",
     "stage": "filter",
@@ -421,6 +451,16 @@
     "loader_version": "0.0.1",
     "version": "v0",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/placid-llama/files/rdf.yaml?version=v0"
+  },
+  "playful-boar": {
+    "status": "failed",
+    "stage": "prediction test",
+    "reason": "TypeError(\"LadderVAE.__init__() got an unexpected keyword argument 'n_filters'\") [single exception in ExceptionGroup]",
+    "checked": "2026-11-29",
+    "loader_version": "0.0.1",
+    "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/28",
+    "version": "v0",
+    "source": "https://hypha.aicell.io/bioimage-io/artifacts/playful-boar/files/bioimageio.yaml?version=v0"
   },
   "polite-pig": {
     "status": "not supported",
@@ -484,6 +524,16 @@
     "loader_version": "0.0.1",
     "version": "v0",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/sympathetic-mosquito/files/rdf.yaml?version=v0"
+  },
+  "talkative-mouse": {
+    "status": "failed",
+    "stage": "prediction test",
+    "reason": "HTTPStatusError(\"Client error '404 Not Found' for url 'https://hypha.aicell.io/bioimage-io/artifacts/talkative-mouse/files/model.py?version=v0'\\nFor more information check: https://developer.mozilla.o",
+    "checked": "2026-11-29",
+    "loader_version": "0.0.1",
+    "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/29",
+    "version": "v0",
+    "source": "https://hypha.aicell.io/bioimage-io/artifacts/talkative-mouse/files/rdf.yaml?version=v0"
   },
   "thoughtful-turtle": {
     "status": "not supported",
