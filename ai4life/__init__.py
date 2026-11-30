@@ -126,10 +126,51 @@ class _PatchingLoader(importlib.abc.Loader):
         self._patch(module)
 
 
+def _accept_strict(model):
+    """Let ``model.load_state_dict`` accept ``strict`` if it does not.
+
+    bioimageio.core always calls ``load_state_dict(state, strict=...)``.
+    Some models (e.g. patient-swan) override ``load_state_dict`` without
+    that argument. Only such models are changed: the argument is dropped
+    for them. Models whose method accepts ``strict`` are left as they are.
+    """
+    method = model.load_state_dict
+    try:
+        params = inspect.signature(method).parameters
+    except (TypeError, ValueError):
+        return
+    if "strict" in params or any(
+        p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values()
+    ):
+        return
+
+    def load_state_dict(state_dict, strict=True):
+        return method(state_dict)
+
+    model.load_state_dict = load_state_dict
+
+
+def _patch_pytorch_backend(module):
+    """Make bioimageio.core's state-dict loading use ``_accept_strict``."""
+    original = module.load_torch_state_dict
+    if getattr(original, "_ai4life_patched", False):
+        return
+
+    def load_torch_state_dict(model, *args, **kwargs):
+        _accept_strict(model)
+        return original(model, *args, **kwargs)
+
+    load_torch_state_dict._ai4life_patched = True
+    module.load_torch_state_dict = load_torch_state_dict
+
+
 class _PostImportPatcher(importlib.abc.MetaPathFinder):
     """Patch library modules right after they are imported."""
 
-    _patches = {"biapy.models.blocks": _patch_biapy_upblock}
+    _patches = {
+        "biapy.models.blocks": _patch_biapy_upblock,
+        "bioimageio.core.backends.pytorch_backend": _patch_pytorch_backend,
+    }
 
     def find_spec(self, fullname, path=None, target=None):
         patch = self._patches.get(fullname)
@@ -149,6 +190,10 @@ if not any(isinstance(f, _PostImportPatcher) for f in sys.meta_path):
     sys.meta_path.insert(0, _PostImportPatcher())
 if "biapy.models.blocks" in sys.modules:  # imported before ai4life
     _patch_biapy_upblock(sys.modules["biapy.models.blocks"])
+if "bioimageio.core.backends.pytorch_backend" in sys.modules:
+    _patch_pytorch_backend(
+        sys.modules["bioimageio.core.backends.pytorch_backend"]
+    )
 
 
 def _load_v0_5_model(model_name):
@@ -305,33 +350,50 @@ def _predict_with(model, sample, blocksize_parameter, weights_format=None):
         return predict_(model=pipeline, inputs=sample, **kwargs)
 
 
-def _try_weight_formats(model, sample, blocksize_parameter):
-    """Predict with the default weights, then with each other format."""
+# Models whose default weights fail but whose other weights pass
+# BioImage.IO's own test: try that format first, for these models only.
+PREFERRED_WEIGHT_FORMATS = {
+    # pytorch_state_dict fails (tensor size mismatch, then a time-out);
+    # `bioimageio test gorgeous-eagle --weight-format torchscript` passes.
+    "gorgeous-eagle": "torchscript",
+}
+
+
+def _try_weight_formats(model, sample, blocksize_parameter, model_name=None):
+    """Predict with the default weights, then with each other format.
+
+    A format in ``PREFERRED_WEIGHT_FORMATS`` is tried first instead.
+    """
     formats = _weight_formats(model)
-    try:
-        return _predict_with(model, sample, blocksize_parameter)
-    except Exception as error:
-        if len(formats) < 2:
-            raise
-        first_error = error
-        logger.warning(
-            "Prediction with %s weights failed (%s); trying other formats.",
-            formats[0],
-            error,
-        )
-    for weights_format in formats[1:]:
+    # The name may carry the model's icon, e.g. "gorgeous-eagle 🦅".
+    nickname = str(model_name).split()[0] if model_name else None
+    preferred = PREFERRED_WEIGHT_FORMATS.get(nickname)
+    if preferred in formats:
+        attempts = [preferred] + [f for f in formats if f != preferred]
+    else:
+        # None: bioimageio.core picks the format (normally formats[0]).
+        attempts = [None] + formats[1:]
+    first_error = None
+    for weights_format in attempts:
         try:
             result = _predict_with(
                 model, sample, blocksize_parameter, weights_format
             )
         except Exception as error:
+            if len(attempts) < 2:
+                raise
+            if first_error is None:
+                first_error = error
             logger.warning(
                 "Prediction with %s weights failed (%s).",
-                weights_format,
+                weights_format or "default",
                 error,
             )
             continue
-        logger.info("Prediction succeeded with %s weights.", weights_format)
+        if weights_format is not None:
+            logger.info(
+                "Prediction succeeded with %s weights.", weights_format
+            )
         return result
     raise first_error
 
@@ -348,7 +410,9 @@ def _run_prediction(model_name, model, sample, blocksize_parameter=None):
             model_name, sample, blocksize_parameter
         )
     try:
-        return _try_weight_formats(model, sample, blocksize_parameter)
+        return _try_weight_formats(
+            model, sample, blocksize_parameter, model_name
+        )
     except Exception as error:
         if blocksize_parameter is None:
             raise
@@ -357,7 +421,7 @@ def _run_prediction(model_name, model, sample, blocksize_parameter=None):
             error,
         )
         try:
-            return _try_weight_formats(model, sample, None)
+            return _try_weight_formats(model, sample, None, model_name)
         except Exception:
             raise error
 
