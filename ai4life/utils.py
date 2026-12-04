@@ -65,16 +65,26 @@ def get_model_entry(model_name, models=None):
     return None, None
 
 
+# Load every description as v0.5: older (v0.4) ones are updated by
+# bioimageio.spec, as in the filter (TARGET_FORMAT_VERSION there).
+FORMAT_VERSION = "0.5"
+
+
 def load_model_description(model_name, perform_io_checks=False, models=None):
     """Load the v0.5 description of a supported model.
 
     The model is loaded from the ``source`` URL stored in
     filtered_models.json. If the model is not listed there (or has no
-    ``source``), it is loaded by its nickname instead.
+    ``source``), it is loaded by its nickname instead. A v0.4 description
+    is updated to v0.5.
     """
     _, entry = get_model_entry(model_name, models)
     source = (entry or {}).get("source") or model_name.split(" ", 1)[0]
-    model = load_description(source, perform_io_checks=perform_io_checks)
+    model = load_description(
+        source,
+        format_version=FORMAT_VERSION,
+        perform_io_checks=perform_io_checks,
+    )
     if not isinstance(model, v0_5.ModelDescr):
         logger.error(
             "Validation summary for %s:\n%s",
@@ -126,12 +136,59 @@ def load_models(models_name, path=None, perform_io_checks=False):
     return len(model_io_info["inputs"]) == 1
 
 
-def _process_v0_5_input(input_descr) -> Tuple[List[int], List[int]]:
+def _referenced_size(size_ref, inputs_by_id, depth):
+    """Return (min, step) of the axis a ``SizeReference`` points to.
+
+    E.g. gorgeous-eagle sizes one input's z axis by the z axis of its
+    ``raw`` input. The offset is added to the minimum. Returns
+    ``(None, None)`` if the referenced axis is not an input axis.
+    """
+    tensor = (inputs_by_id or {}).get(str(size_ref.tensor_id))
+    axis = next(
+        (
+            a
+            for a in getattr(tensor, "axes", [])
+            if str(a.id) == str(size_ref.axis_id)
+        ),
+        None,
+    )
+    if axis is None or depth > 5:
+        return None, None
+    ref_min, ref_step = _axis_min_step(axis, inputs_by_id, depth + 1)
+    if ref_min is None:
+        return None, None
+    return ref_min + (size_ref.offset or 0), ref_step
+
+
+def _axis_min_step(axis, inputs_by_id=None, depth=0):
+    """Return (min, step) of one input axis."""
+    axis_size = axis["size"] if isinstance(axis, dict) else axis.size
+
+    if isinstance(axis_size, dict):
+        if "min" in axis_size and "step" in axis_size:
+            return axis_size["min"], axis_size["step"]
+        raise NotImplementedError(f"Can't handle axes like '{axis}' yet")
+    if isinstance(axis_size, v0_5.ParameterizedSize):
+        return axis_size.min, axis_size.step
+    if isinstance(axis_size, int):
+        return axis_size, 0
+    if axis_size is None:
+        return 1, 0
+    if isinstance(axis_size, v0_5.SizeReference):
+        return _referenced_size(axis_size, inputs_by_id, depth)
+    assert_never(axis_size)
+
+
+def _process_v0_5_input(
+    input_descr, inputs_by_id=None
+) -> Tuple[List[int], List[int]]:
     """
     Process v0.5 input descriptor to extract shape information.
 
     Args:
         input_descr: Input descriptor object or dict
+        inputs_by_id: all input descriptors of the model by id, to resolve
+            axes whose size refers to another input's axis
 
     Returns:
         Tuple of (min_shape, step) lists
@@ -145,29 +202,9 @@ def _process_v0_5_input(input_descr) -> Tuple[List[int], List[int]]:
     )
 
     for axis in axes:
-        axis_size = axis["size"] if isinstance(axis, dict) else axis.size
-
-        if isinstance(axis_size, dict):
-            if "min" in axis_size and "step" in axis_size:
-                min_shape.append(axis_size["min"])
-                step.append(axis_size["step"])
-            else:
-                raise NotImplementedError(
-                    f"Can't handle axes like '{axis}' yet"
-                )
-        elif isinstance(axis_size, v0_5.ParameterizedSize):
-            min_shape.append(axis_size.min)
-            step.append(axis_size.step)
-        elif isinstance(axis_size, int):
-            min_shape.append(axis_size)
-            step.append(0)
-        elif axis_size is None:
-            min_shape.append(1)
-            step.append(0)
-        elif isinstance(axis_size, v0_5.SizeReference):
-            raise NotImplementedError(f"Can't handle axes like '{axis}' yet")
-        else:
-            assert_never(axis_size)
+        axis_min, axis_step = _axis_min_step(axis, inputs_by_id)
+        min_shape.append(axis_min)
+        step.append(axis_step)
 
     return min_shape, step
 
@@ -179,8 +216,9 @@ def get_model_io_info(model):
         "outputs": [],
     }
 
+    inputs_by_id = {str(ipt.id): ipt for ipt in model.inputs}
     for ipt in model.inputs:
-        min_shape, step = _process_v0_5_input(ipt)
+        min_shape, step = _process_v0_5_input(ipt, inputs_by_id)
         input_info = {
             "id": getattr(ipt, "id", None) or getattr(ipt, "name", None),
             "axis": ipt.axes,

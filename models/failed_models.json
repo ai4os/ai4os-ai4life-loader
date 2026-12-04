@@ -117,7 +117,7 @@
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/discreet-rooster/files/rdf.yaml?version=v0"
   },
   "dynamic-t-rex": {
-    "status": "not supported",
+    "status": "failed",
     "stage": "filter",
     "reason": "format version 0.4.10 (only native v0.5 descriptions are supported)",
     "checked": "2026-11-29",
@@ -140,6 +140,7 @@
     "reason": "format version 0.4.10 (only native v0.5 descriptions are supported)",
     "checked": "2026-11-29",
     "loader_version": "0.0.1",
+    "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/42",
     "version": "v0",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/efficient-chipmunk/files/rdf.yaml?version=v0"
   },
@@ -222,8 +223,9 @@
     "reason": "format version 0.4.10 (only native v0.5 descriptions are supported)",
     "checked": "2026-11-29",
     "loader_version": "0.0.1",
+    "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/34",
     "version": "v0",
-    "source": "https://hypha.aicell.io/bioimage-io/artifacts/humorous-owl/files/rdf.yaml?version=v0"
+    "source": "https://hypha.aicell.io/bioimage-io/artifacts/gorgeous-eagle/files/rdf.yaml?version=v0"
   },
   "impartial-shark": {
     "status": "not supported",
@@ -394,8 +396,9 @@
     "reason": "format version 0.4.10 (only native v0.5 descriptions are supported)",
     "checked": "2026-11-29",
     "loader_version": "0.0.1",
+    "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/26",
     "version": "v0",
-    "source": "https://hypha.aicell.io/bioimage-io/artifacts/organized-cricket/files/rdf.yaml?version=v0"
+    "source": "https://hypha.aicell.io/bioimage-io/artifacts/naked-rabbit/files/rdf.yaml?version=v0"
   },
   "passionate-t-rex": {
     "status": "not supported",
@@ -403,8 +406,9 @@
     "reason": "format version 0.4.10 (only native v0.5 descriptions are supported)",
     "checked": "2026-11-29",
     "loader_version": "0.0.1",
+    "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/27",
     "version": "v0",
-    "source": "https://hypha.aicell.io/bioimage-io/artifacts/passionate-t-rex/files/rdf.yaml?version=v0"
+    "source": "https://hypha.aicell.io/bioimage-io/artifacts/patient-swan/files/rdf.yaml?version=v0"
   },
   "patient-swan": {
     "status": "failed",
@@ -422,6 +426,7 @@
     "reason": "format version 0.4.10 (only native v0.5 descriptions are supported)",
     "checked": "2026-11-29",
     "loader_version": "0.0.1",
+    "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/49",
     "version": "v0",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/persistent-ladybird/files/rdf.yaml?version=v0"
   },
@@ -559,8 +564,9 @@
     "reason": "format version 0.4.10 (only native v0.5 descriptions are supported)",
     "checked": "2026-11-29",
     "loader_version": "0.0.1",
+    "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/28",
     "version": "v0",
-    "source": "https://hypha.aicell.io/bioimage-io/artifacts/willing-hedgehog/files/rdf.yaml?version=v0"
+    "source": "https://hypha.aicell.io/bioimage-io/artifacts/playful-boar/files/bioimageio.yaml?version=v0"
   },
   "witty-whale": {
     "status": "not supported",
@@ -568,7 +574,8 @@
     "reason": "weight formats: onnx (supported: torchscript, pytorch_state_dict)",
     "checked": "2026-11-29",
     "loader_version": "0.0.1",
+    "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/29",
     "version": "v0",
-    "source": "https://hypha.aicell.io/bioimage-io/artifacts/witty-whale/files/rdf.yaml?version=v0"
+    "source": "https://hypha.aicell.io/bioimage-io/artifacts/talkative-mouse/files/rdf.yaml?version=v0"
   }
 }

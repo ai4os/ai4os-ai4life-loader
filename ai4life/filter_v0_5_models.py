@@ -1,8 +1,10 @@
 """Filter the bioimage.io collection for models supported on AI4EOSC.
 
 Reads the bioimage.io collection index (``index.json``), loads the latest
-version of every model and keeps the models that have a native v0.5
-description and PyTorch weights (``torchscript`` or ``pytorch_state_dict``).
+version of every model and keeps the models whose weights can run on
+AI4EOSC (PyTorch, ONNX or TensorFlow, see ``RUNTIME_WEIGHT_FORMATS``).
+Older v0.4 descriptions are updated to v0.5 when loading
+(``TARGET_FORMAT_VERSION``), so the rest of the code only sees v0.5.
 
 The result is written to ``filtered_models.json``, keyed by
 ``"<nickname> <emoji>"`` (e.g. ``"affable-shark 🦈"``). Each entry stores
@@ -16,6 +18,7 @@ The index is published by bioimage.io at ``INDEX_URL``.
 """
 
 import json
+import urllib.request
 from urllib.parse import urljoin
 
 from bioimageio.core import load_description
@@ -26,13 +29,39 @@ try:
 except ImportError:  # run as a script without the package installed
     import failure_report
 
+# Every description is loaded as this format version: older (v0.4) ones are
+# updated by bioimageio.spec. Pinned to "0.5", not "latest", so a future
+# format version does not change what the loader receives.
+TARGET_FORMAT_VERSION = "0.5"
+
 INDEX_URL = (
     "https://raw.githubusercontent.com/bioimage-io/collection/"
     "refs/heads/gh-pages/index.json"
 )
 
-# Weight formats that can run on the AI4EOSC platform (for now).
-SUPPORTED_WEIGHT_FORMATS = ("torchscript", "pytorch_state_dict")
+# Weight formats that can run on the AI4EOSC platform, by runtime:
+# - "torch" and "onnx" run in the loader's main environment;
+# - "tf" runs in the separate TensorFlow environment of the image
+#   (requirements-tf.txt), see ai4life/tf_runner.py.
+# A model gets the first runtime, in this order, that its weights allow.
+RUNTIME_WEIGHT_FORMATS = {
+    "torch": ("torchscript", "pytorch_state_dict"),
+    "onnx": ("onnx",),
+    "tf": ("tensorflow_saved_model_bundle", "keras_hdf5"),
+}
+SUPPORTED_WEIGHT_FORMATS = tuple(
+    wf for formats in RUNTIME_WEIGHT_FORMATS.values() for wf in formats
+)
+
+# BioImage.IO tests every model in BioEngine's standard environment, whose
+# TensorFlow, numpy and bioimageio.core versions requirements-tf.txt copies.
+# A TensorFlow model whose report shows a failed inference check there is
+# left out. Without a report (or in an unknown format) the model is kept:
+# the test workflow tests it in our own TensorFlow environment.
+TEST_REPORT_URL = (
+    "https://hypha.aicell.io/bioimage-io/artifacts/test-report-{id}"
+    "/files/published/test_report.json"
+)
 
 # Models to skip, by nickname (e.g. {"stupendous-sheep"}).
 EXCLUDED_IDS = set()
@@ -60,19 +89,54 @@ def _load(source, perform_io_checks):
     Returns ``(model, source_that_worked)``.
     """
     try:
-        model = load_description(source, perform_io_checks=perform_io_checks)
+        model = load_description(
+            source,
+            format_version=TARGET_FORMAT_VERSION,
+            perform_io_checks=perform_io_checks,
+        )
         return model, source
     except Exception:
         if "?" not in source:
             raise
         plain = source.split("?", 1)[0]
-        model = load_description(plain, perform_io_checks=perform_io_checks)
+        model = load_description(
+            plain,
+            format_version=TARGET_FORMAT_VERSION,
+            perform_io_checks=perform_io_checks,
+        )
         return model, plain
 
 
 def _weight_formats(model):
     """Return the names of all weight formats present in a model."""
     return [name for name, weights in model.weights if weights is not None]
+
+
+def _runtime(model):
+    """Return the runtime that can run ``model``, or None."""
+    formats = set(_weight_formats(model))
+    for runtime, runtime_formats in RUNTIME_WEIGHT_FORMATS.items():
+        if formats.intersection(runtime_formats):
+            return runtime
+    return None
+
+
+def _bioimageio_inference_status(nickname, timeout=30):
+    """Return the inference-check status of a model's BioImage.IO test
+    report (e.g. ``"passed"``), or None if it cannot be read."""
+    url = TEST_REPORT_URL.format(id=nickname)
+    try:
+        # The URL is built from the fixed https TEST_REPORT_URL.
+        with urllib.request.urlopen(  # nosec B310
+            url, timeout=timeout
+        ) as response:
+            report = json.load(response)
+    except Exception as e:
+        print(f"No BioImage.IO test report for {nickname}: {e}")
+        return None
+    check = report.get("inference_check") if isinstance(report, dict) else None
+    status = check.get("status") if isinstance(check, dict) else None
+    return status if isinstance(status, str) else None
 
 
 def _cover_url(cover, source):
@@ -101,6 +165,7 @@ def _make_entry(item, version, model, nickname, emoji, source):
         "rdf_source": source,
         "tags": list(model.tags),
         "weight_formats": _weight_formats(model),
+        "runtime": _runtime(model),
         "authors": [{"name": author.name} for author in model.authors],
         "covers": [_cover_url(cover, source) for cover in model.covers],
     }
@@ -197,7 +262,8 @@ def filter_and_load_models(
 
         if not isinstance(model, v0_5.ModelDescr):
             if type(model).__name__ == "InvalidDescr":
-                msg = "invalid model description"
+                # includes v0.4 descriptions that could not be updated
+                msg = "invalid model description (after updating to v0.5)"
                 failed_models.append((nickname, msg))
                 _left_out(
                     filter_report,
@@ -213,16 +279,14 @@ def filter_and_load_models(
                     nickname,
                     failure_report.NOT_SUPPORTED,
                     f"format version {getattr(model, 'format_version', '?')}"
-                    " (only native v0.5 descriptions are supported)",
+                    f" (could not be loaded as v{TARGET_FORMAT_VERSION})",
                     version,
                     source,
                 )
             continue
 
-        if not any(
-            getattr(model.weights, wf, None) is not None
-            for wf in SUPPORTED_WEIGHT_FORMATS
-        ):
+        runtime = _runtime(model)
+        if runtime is None:
             formats = ", ".join(_weight_formats(model)) or "none"
             _left_out(
                 filter_report,
@@ -234,6 +298,21 @@ def filter_and_load_models(
                 source,
             )
             continue
+
+        if runtime == "tf":
+            status = _bioimageio_inference_status(nickname)
+            if status is not None and status != "passed":
+                _left_out(
+                    filter_report,
+                    nickname,
+                    failure_report.NOT_SUPPORTED,
+                    "TensorFlow model whose BioImage.IO inference check "
+                    f"is '{status}' "
+                    f"(see {TEST_REPORT_URL.format(id=nickname)})",
+                    version,
+                    source,
+                )
+                continue
 
         emoji = getattr(model, "id_emoji", None) or ""
         key = f"{nickname} {emoji}"

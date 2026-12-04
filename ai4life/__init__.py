@@ -15,8 +15,12 @@ import functools
 import importlib.abc
 import importlib.util
 import inspect
+import copy
+import json
 import logging
+import subprocess  # nosec B404 - only runs the bundled TF runner
 import sys
+import types
 import numpy as np
 
 # Registers torchvision's operators (e.g. torchvision::nms) so that
@@ -24,6 +28,7 @@ import numpy as np
 import torchvision  # noqa: F401
 import os
 
+from bioimageio.core import create_prediction_pipeline
 from bioimageio.core import predict as predict_
 import tempfile
 from bioimageio.core import Tensor
@@ -32,6 +37,7 @@ from bioimageio.spec.model import v0_5
 from bioimageio.core.digest_spec import (
     get_member_ids,
     create_sample_for_model,
+    get_test_input_sample,
 )
 
 from ai4life import config
@@ -154,8 +160,216 @@ def _load_v0_5_model(model_name):
     return utils.load_model_description(model_name)
 
 
+_TF_RUNNER = os.path.join(os.path.dirname(__file__), "tf_runner.py")
+
+
+def _runtime_of(model_name):
+    """Return the runtime of a model in filtered_models.json.
+
+    ``"tf"`` models run in the separate TensorFlow environment; everything
+    else (``"torch"``, ``"onnx"``, or no runtime in older catalogues) runs
+    in this process.
+    """
+    _, entry = utils.get_model_entry(model_name)
+    return (entry or {}).get("runtime") or "torch"
+
+
+def _check_tf_environment():
+    if not os.path.exists(config.TF_PYTHON):
+        raise RuntimeError(
+            "This model needs the TensorFlow environment, but its Python "
+            f"was not found at {config.TF_PYTHON} (AI4LIFE_TF_PYTHON). "
+            "Install requirements-tf.txt in a separate virtual environment."
+        )
+
+
+def _predict_in_tf_environment(model_name, sample, blocksize_parameter):
+    """Run the prediction in the TensorFlow environment, in a child process.
+
+    Returns an object with ``members`` (output id -> Tensor), as the API
+    expects from ``bioimageio.core.predict``.
+    """
+    _check_tf_environment()
+    _, entry = utils.get_model_entry(model_name)
+    source = (entry or {}).get("source") or model_name.split(" ", 1)[0]
+
+    with tempfile.TemporaryDirectory() as work_dir:
+        members = {}
+        for i, (member_id, tensor) in enumerate(sample.members.items()):
+            file_name = f"input_{i}.npy"
+            data = tensor.data
+            np.save(
+                os.path.join(work_dir, file_name),
+                np.asarray(getattr(data, "values", data)),
+                allow_pickle=False,
+            )
+            members[str(member_id)] = {
+                "file": file_name,
+                "dims": [str(dim) for dim in tensor.dims],
+            }
+        with open(os.path.join(work_dir, "inputs.json"), "w") as f:
+            json.dump(
+                {
+                    "members": members,
+                    "blocksize_parameter": blocksize_parameter,
+                },
+                f,
+            )
+
+        env = dict(os.environ, TF_FORCE_GPU_ALLOW_GROWTH="true")
+        # Fixed command (configured Python + bundled script), no shell.
+        process = subprocess.run(  # nosec B603
+            [config.TF_PYTHON, _TF_RUNNER, str(source), work_dir],
+            env=env,
+            capture_output=True,
+            text=True,
+        )
+        if process.returncode != 0:
+            logger.error(
+                "TensorFlow runner output:\n%s", process.stderr[-5000:]
+            )
+            error_file = os.path.join(work_dir, "error.json")
+            if os.path.exists(error_file):
+                with open(error_file) as f:
+                    error = json.load(f)
+                # ValueError keeps the blocked-prediction fallback in
+                # predict() working.
+                if error["type"] == "ValueError":
+                    raise ValueError(error["message"])
+                raise RuntimeError(f"{error['type']}: {error['message']}")
+            raise RuntimeError(
+                "The TensorFlow runner failed (exit code "
+                f"{process.returncode}): {process.stderr[-500:]}"
+            )
+
+        with open(os.path.join(work_dir, "outputs.json")) as f:
+            outputs = json.load(f)["members"]
+        return types.SimpleNamespace(
+            members={
+                member_id: Tensor.from_numpy(
+                    np.load(os.path.join(work_dir, spec["file"])),
+                    dims=spec["dims"],
+                )
+                for member_id, spec in outputs.items()
+            }
+        )
+
+
+def _fill_missing_inputs(model, input_ids, input_data):
+    """Give required inputs that the user did not provide a value.
+
+    Some models need inputs besides the image (e.g. nice-peacock's
+    ``t_for_conv`` and ``t_for_fc``), which the form cannot ask for. Their
+    test tensors from the model description are used instead.
+    """
+    missing = [
+        member_id
+        for member_id, ipt in zip(input_ids, model.inputs)
+        if member_id not in input_data and not getattr(ipt, "optional", False)
+    ]
+    if not missing:
+        return
+    test_sample = get_test_input_sample(model)
+    for member_id in missing:
+        logger.warning(
+            "No value given for input '%s': using its test tensor.",
+            member_id,
+        )
+        input_data[member_id] = test_sample.members[member_id]
+
+
+# Weight formats of the main environment, in bioimageio.core's order.
+TORCH_WEIGHT_FORMATS = ("pytorch_state_dict", "torchscript", "onnx")
+
+
+def _weight_formats(model):
+    """Return the main-environment weight formats the model provides."""
+    weights = getattr(model, "weights", None)
+    return [
+        f for f in TORCH_WEIGHT_FORMATS
+        if getattr(weights, f, None) is not None
+    ]
+
+
+def _predict_with(model, sample, blocksize_parameter, weights_format=None):
+    """Predict, optionally with a given weight format.
+
+    Preprocessing changes the sample in place, so each attempt gets
+    its own copy.
+    """
+    sample = copy.deepcopy(sample)
+    kwargs = {}
+    if blocksize_parameter is not None:
+        kwargs["blocksize_parameter"] = blocksize_parameter
+    if weights_format is None:
+        return predict_(model=model, inputs=sample, **kwargs)
+    with create_prediction_pipeline(
+        model, weights_format=weights_format
+    ) as pipeline:
+        return predict_(model=pipeline, inputs=sample, **kwargs)
+
+
+def _try_weight_formats(model, sample, blocksize_parameter):
+    """Predict with the default weights, then with each other format."""
+    formats = _weight_formats(model)
+    try:
+        return _predict_with(model, sample, blocksize_parameter)
+    except Exception as error:
+        if len(formats) < 2:
+            raise
+        first_error = error
+        logger.warning(
+            "Prediction with %s weights failed (%s); trying other formats.",
+            formats[0],
+            error,
+        )
+    for weights_format in formats[1:]:
+        try:
+            result = _predict_with(
+                model, sample, blocksize_parameter, weights_format
+            )
+        except Exception as error:
+            logger.warning(
+                "Prediction with %s weights failed (%s).",
+                weights_format,
+                error,
+            )
+            continue
+        logger.info("Prediction succeeded with %s weights.", weights_format)
+        return result
+    raise first_error
+
+
+def _run_prediction(model_name, model, sample, blocksize_parameter=None):
+    """Predict with ``bioimageio.core``, in the model's runtime.
+
+    If prediction fails with the default weights, the model's other
+    weight formats are tried in turn. If tiled prediction still fails,
+    the whole image is predicted at once, without tiling.
+    """
+    if _runtime_of(model_name) == "tf":
+        return _predict_in_tf_environment(
+            model_name, sample, blocksize_parameter
+        )
+    try:
+        return _try_weight_formats(model, sample, blocksize_parameter)
+    except Exception as error:
+        if blocksize_parameter is None:
+            raise
+        logger.warning(
+            "Tiled prediction failed (%s); predicting without tiling.",
+            error,
+        )
+        try:
+            return _try_weight_formats(model, sample, None)
+        except Exception:
+            raise error
+
+
 def warm(**kwargs):
     """Main/public method to start up the model"""
+    if _runtime_of(config.MODEL_NAME) == "tf":
+        _check_tf_environment()
     utils.load_models(config.MODEL_NAME, perform_io_checks=True)
 
 
@@ -210,9 +424,10 @@ def predict(model_name, **options):
             # (e.g. affectionate-cow) raise "Block data shape does not
             # match". In all these cases, predict the whole image at once.
             try:
-                result = predict_(
-                    model=model,
-                    inputs=sample,
+                result = _run_prediction(
+                    model_name,
+                    model,
+                    sample,
                     blocksize_parameter=blocksize_parameter,
                 )
                 blocked_ok = bool(result.members)
@@ -230,7 +445,7 @@ def predict(model_name, **options):
                 sample = create_sample_for_model(
                     model, inputs=input_data_pad, sample_id="sample_"
                 )
-                result = predict_(model=model, inputs=sample)
+                result = _run_prediction(model_name, model, sample)
             return (result, output_ids, input_data[id])
     else:
 
@@ -245,11 +460,14 @@ def predict(model_name, **options):
         with tempfile.TemporaryDirectory() as tmpdir:
             for id, option in zip(input_ids, options_input):
 
-                if id in [
+                # The first input is always the uploaded file, whatever the
+                # model calls it (SAM models call it "image").
+                is_file = option == "input_file" or id in [
                     "image",
                     "mask_prompts",
                     "embeddings",
-                ] and options.get(option):
+                ]
+                if is_file and options.get(option):
 
                     input_data[id], _ = utils._copy_file_to_tmpdir(
                         options[option], tmpdir, input_output_info
@@ -299,6 +517,7 @@ def predict(model_name, **options):
 
                     # Update the input data
                     input_data["mask_prompts"] = mask_prompts
+            _fill_missing_inputs(model, input_ids, input_data)
             sample = create_sample_for_model(
                 model, inputs=input_data, sample_id="sample_"
             )
@@ -315,7 +534,7 @@ def predict(model_name, **options):
 
             # blocksize_parameter is not working with sam model
             return (
-                predict_(model=model, inputs=sample),
+                _run_prediction(model_name, model, sample),
                 output_ids,
                 input_data,
             )
