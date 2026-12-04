@@ -42,6 +42,10 @@ from bioimageio.core.digest_spec import (
 
 from ai4life import config
 
+# Errors of blocked prediction after which the whole image is predicted
+# at once instead.
+BLOCKING_ERRORS = ("does not overlap", "Block data shape does not match")
+
 logger = logging.getLogger(__name__)
 logger.setLevel(config.LOG_LEVEL)
 
@@ -416,7 +420,9 @@ def predict(model_name, **options):
             # prediction of some models (e.g. Cellpose, empanada): with one
             # block the result is empty, with several blocks it raises
             # "block with members [] does not overlap with sample members".
-            # In both cases, predict the whole image at once instead.
+            # Models whose outputs do not match their declared block sizes
+            # (e.g. affectionate-cow) raise "Block data shape does not
+            # match". In all these cases, predict the whole image at once.
             try:
                 result = _run_prediction(
                     model_name,
@@ -426,7 +432,7 @@ def predict(model_name, **options):
                 )
                 blocked_ok = bool(result.members)
             except ValueError as err:
-                if "does not overlap" not in str(err):
+                if not any(m in str(err) for m in BLOCKING_ERRORS):
                     raise
                 blocked_ok = False
             if not blocked_ok:
