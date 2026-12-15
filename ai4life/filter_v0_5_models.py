@@ -178,6 +178,7 @@ def _left_out(report, nickname, status, reason, version=None, source=None):
         failure_report.FILTER,
         reason,
         version=(version or {}).get("version"),
+        sha256=(version or {}).get("sha256"),
         source=source or (version or {}).get("source"),
     )
     print(f"Skipping {nickname} ({status}): {reason}")
