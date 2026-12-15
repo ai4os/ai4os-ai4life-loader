@@ -6,6 +6,7 @@
     "checked": "2026-11-29",
     "loader_version": "0.0.1",
     "version": "v0",
+    "sha256": "a6d35e2504f5221193e713d167a0ce04721a7f5a6928f67c111d997e21a2d9e4",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/committed-turkey/files/rdf.yaml?version=v0"
   },
   "dynamic-t-rex": {
@@ -15,6 +16,7 @@
     "checked": "2026-11-29",
     "loader_version": "0.0.1",
     "version": "v0",
+    "sha256": "68de87babbafd64ed90115e139d92a59c36123f2d7f9b659f996d53b4bf3b854",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/dynamic-t-rex/files/rdf.yaml?version=v0"
   },
   "easy-going-sauropod": {
@@ -24,6 +26,7 @@
     "checked": "2026-11-29",
     "loader_version": "0.0.1",
     "version": "v0",
+    "sha256": "b407dbe11a8caa0cbaa446cdbcbfc7039d9a0a94c93c604e552d2016c4ad71c7",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/easy-going-sauropod/files/rdf.yaml?version=v0"
   },
   "efficient-chipmunk": {
@@ -34,6 +37,7 @@
     "loader_version": "0.0.1",
     "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/42",
     "version": "v0",
+    "sha256": "c49308177b4aca376d1ac4bb534aa9e807a732070593ef56f89b2d6970f25228",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/efficient-chipmunk/files/rdf.yaml?version=v0"
   },
   "gorgeous-eagle": {
@@ -44,6 +48,7 @@
     "loader_version": "0.0.1",
     "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/34",
     "version": "v0",
+    "sha256": "6cc575decf70011acfcec71fafc63e70fc4b72d86f72350a020e22ff8cb41f2c",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/gorgeous-eagle/files/rdf.yaml?version=v0"
   },
   "impartial-shark": {
@@ -53,6 +58,7 @@
     "checked": "2026-11-29",
     "loader_version": "0.0.1",
     "version": "v0",
+    "sha256": "d2cd5c9e1081ca4e99f160256ea7970c064bcec923171c59756127b4e78470d8",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/impartial-shark/files/rdf.yaml?version=v0"
   },
   "modest-spider": {
@@ -62,6 +68,7 @@
     "checked": "2026-11-29",
     "loader_version": "0.0.1",
     "version": "v0",
+    "sha256": "722f81b48455e78efb923d40ffbe9bf8483d898e9cd86b0c88220ffb80495940",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/modest-spider/files/rdf.yaml?version=v0"
   },
   "naked-rabbit": {
@@ -72,6 +79,7 @@
     "loader_version": "0.0.1",
     "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/26",
     "version": "v0",
+    "sha256": "440a718df91ff243a3e581a42535e5cb3c676746c3569fcbb54c59a1faf56604",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/naked-rabbit/files/rdf.yaml?version=v0"
   },
   "patient-swan": {
@@ -82,6 +90,7 @@
     "loader_version": "0.0.1",
     "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/27",
     "version": "v0",
+    "sha256": "b7842a5ece717b2e236c215916f948e049df6f14a5c64dd1a9ebd4c0876b3405",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/patient-swan/files/rdf.yaml?version=v0"
   },
   "persistent-ladybird": {
@@ -92,6 +101,7 @@
     "loader_version": "0.0.1",
     "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/49",
     "version": "v0",
+    "sha256": "0ab4009c924b3c090eb18ab160d2b3db752ed0047d7ed5bfc4a6bfd74e3d74bf",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/persistent-ladybird/files/rdf.yaml?version=v0"
   },
   "playful-boar": {
@@ -102,6 +112,7 @@
     "loader_version": "0.0.1",
     "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/28",
     "version": "v0",
+    "sha256": "a13fc241b1a46de1769bcc6dbe6b4f561e7bab747c008bc324e60c5b1ae31fa2",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/playful-boar/files/bioimageio.yaml?version=v0"
   },
   "talkative-mouse": {
@@ -112,6 +123,7 @@
     "loader_version": "0.0.1",
     "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/29",
     "version": "v0",
+    "sha256": "5ab84b2ef227e13004e3dbb1b11c0b1b4fcd5e2c01ea7e91e0dc4502a95219b0",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/talkative-mouse/files/rdf.yaml?version=v0"
   }
 }

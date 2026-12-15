@@ -73,6 +73,7 @@ def update_report(report, results, links, versions):
             item.get("error") or "prediction test failed",
             issue=links.get(nickname),
             version=version.get("version"),
+            sha256=version.get("sha256"),
             source=version.get("source"),
         )
     return report

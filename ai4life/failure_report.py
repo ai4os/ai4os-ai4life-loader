@@ -11,7 +11,9 @@ keyed by model nickname (e.g. ``"famous-fish"``). Every entry has:
 - ``checked``: the date (UTC) of the check;
 - ``loader_version``: the version of this loader (``VERSION`` file);
 - optionally ``issue`` (the GitHub issue of a failed prediction test),
-  ``version`` and ``source`` (of the model on bioimage.io).
+  ``version``, ``sha256`` and ``source`` (of the model version on
+  bioimage.io; ``sha256`` is the hash of its source file, as in the
+  bioimage.io index).
 
 The filter (``ai4life/filter_v0_5_models.py``) rewrites the ``filter``
 entries on every run and keeps the ``prediction test`` entries, which the
