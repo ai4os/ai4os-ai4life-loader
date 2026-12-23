@@ -23,7 +23,7 @@
     "status": "failed",
     "stage": "prediction test",
     "reason": "ModuleNotFoundError(\"No module named 'plantseg'\") [single exception in ExceptionGroup]",
-    "checked": "2026-11-29",
+    "checked": "2026-12-23",
     "loader_version": "0.0.1",
     "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/42",
     "version": "v0",
@@ -34,7 +34,7 @@
     "status": "failed",
     "stage": "prediction test",
     "reason": "timed out after 20 min",
-    "checked": "2026-11-29",
+    "checked": "2026-12-23",
     "loader_version": "0.0.1",
     "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/34",
     "version": "v0",
@@ -50,16 +50,5 @@
     "version": "v0",
     "sha256": "722f81b48455e78efb923d40ffbe9bf8483d898e9cd86b0c88220ffb80495940",
     "source": "https://hypha.aicell.io/bioimage-io/artifacts/modest-spider/files/rdf.yaml?version=v0"
-  },
-  "persistent-ladybird": {
-    "status": "failed",
-    "stage": "prediction test",
-    "reason": "RuntimeError: The following operation failed in the TorchScript interpreter.",
-    "checked": "2026-11-29",
-    "loader_version": "0.0.1",
-    "issue": "https://github.com/ai4os/ai4os-ai4life-loader/issues/49",
-    "version": "v0",
-    "sha256": "0ab4009c924b3c090eb18ab160d2b3db752ed0047d7ed5bfc4a6bfd74e3d74bf",
-    "source": "https://hypha.aicell.io/bioimage-io/artifacts/persistent-ladybird/files/rdf.yaml?version=v0"
   }
 }

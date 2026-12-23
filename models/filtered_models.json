@@ -1000,50 +1000,6 @@
             "https://hypha.aicell.io/bioimage-io/artifacts/courteous-otter/files/cover2.png"
         ]
     },
-    "efficient-chipmunk \ud83d\udc3f": {
-        "id": "efficient-chipmunk",
-        "nickname": "efficient-chipmunk",
-        "nickname_icon": "\ud83d\udc3f",
-        "type": "model",
-        "name": "PlantSeg Plant Nuclei 3D UNet",
-        "description": "This widely applicable model is trained for 3D nuclei instance segmentation and with 3D nuclei images of Arabidopsis ovules with TO-PRO-3 stain. TO-PRO-3 nuclei stain detects double-stranded nucleic acids and hence can be a useful tool for nuclear DNA quantification and 3D volumetric nuclei extraction. This model is trained with dataset 1136, 1137, 1139, 1170 and validated with 1135. Patch size for this model during inference can be flexible.",
-        "format_version": "0.5.12",
-        "collection_id": "bioimage-io/efficient-chipmunk",
-        "version": "v0",
-        "created": "2025-07-01T22:52:31Z",
-        "sha256": "c49308177b4aca376d1ac4bb534aa9e807a732070593ef56f89b2d6970f25228",
-        "source": "https://hypha.aicell.io/bioimage-io/artifacts/efficient-chipmunk/files/rdf.yaml?version=v0",
-        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/efficient-chipmunk/files/rdf.yaml?version=v0",
-        "tags": [
-            "3d",
-            "unet",
-            "pytorch",
-            "plantseg",
-            "segmentation",
-            "nucleus-segmentation",
-            "instance-segmentation",
-            "boundary-segmentation",
-            "confocal-microscopy",
-            "to-pro-3",
-            "nuclei",
-            "ovules",
-            "plant"
-        ],
-        "weight_formats": [
-            "pytorch_state_dict"
-        ],
-        "runtime": "torch",
-        "authors": [
-            {
-                "name": "Qin Yu"
-            }
-        ],
-        "covers": [
-            "https://hypha.aicell.io/bioimage-io/artifacts/efficient-chipmunk/files/plantseg_raw_and_gasp_segmentation.jpg",
-            "https://hypha.aicell.io/bioimage-io/artifacts/efficient-chipmunk/files/plantseg_raw_and_probability_map.jpg",
-            "https://hypha.aicell.io/bioimage-io/artifacts/efficient-chipmunk/files/plantseg_raw.jpg"
-        ]
-    },
     "emotional-cricket \ud83e\udd97": {
         "id": "emotional-cricket",
         "nickname": "emotional-cricket",
@@ -2001,7 +1957,7 @@
         "nickname": "persistent-ladybird",
         "nickname_icon": "\ud83d\udc1e",
         "type": "model",
-        "name": "CELLECT-1frame",
+        "name": "CELLECT-1frame (GPU)",
         "description": "Pretrained CELLECT model for 3D  cell tracking and segmentation.",
         "format_version": "0.5.12",
         "collection_id": "bioimage-io/persistent-ladybird",
@@ -2014,7 +1970,8 @@
             "cell tracking",
             "3D",
             "microscopy",
-            "deep learning"
+            "deep learning",
+            "requires-gpu"
         ],
         "weight_formats": [
             "torchscript"
@@ -2027,7 +1984,8 @@
         ],
         "covers": [
             "https://hypha.aicell.io/bioimage-io/artifacts/persistent-ladybird/files/CELLECT.png"
-        ]
+        ],
+        "requires_gpu": true
     },
     "amiable-otter \ud83e\udda6": {
         "id": "amiable-otter",
@@ -2427,45 +2385,6 @@
         ],
         "covers": [
             "https://hypha.aicell.io/bioimage-io/artifacts/playful-scorpion/files/cover.png"
-        ]
-    },
-    "gorgeous-eagle \ud83e\udd85": {
-        "id": "gorgeous-eagle",
-        "nickname": "gorgeous-eagle",
-        "nickname_icon": "\ud83e\udd85",
-        "type": "model",
-        "name": "SynapseNet Cristae - Electron Tomography",
-        "description": "3D U-Net from SynapseNet that predicts mitochondrial cristae foreground and boundary probabilities in electron tomograms at a voxel size of 1.74 nm, given the tomogram and a mitochondria mask.",
-        "format_version": "0.5.12",
-        "collection_id": "bioimage-io/gorgeous-eagle",
-        "version": "v0",
-        "created": "2026-11-26T13:46:56Z",
-        "sha256": "6cc575decf70011acfcec71fafc63e70fc4b72d86f72350a020e22ff8cb41f2c",
-        "source": "https://hypha.aicell.io/bioimage-io/artifacts/gorgeous-eagle/files/rdf.yaml?version=v0",
-        "rdf_source": "https://hypha.aicell.io/bioimage-io/artifacts/gorgeous-eagle/files/rdf.yaml?version=v0",
-        "tags": [
-            "synapsenet",
-            "electron-microscopy",
-            "segmentation",
-            "unet",
-            "pytorch",
-            "3d",
-            "mitochondria",
-            "electron-tomography",
-            "cristae"
-        ],
-        "weight_formats": [
-            "pytorch_state_dict",
-            "torchscript"
-        ],
-        "runtime": "torch",
-        "authors": [
-            {
-                "name": "Luca Freckmann"
-            }
-        ],
-        "covers": [
-            "https://hypha.aicell.io/bioimage-io/artifacts/gorgeous-eagle/files/cover.png"
         ]
     },
     "affable-zebra \ud83e\udd93": {
