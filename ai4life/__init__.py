@@ -16,6 +16,7 @@ import importlib.abc
 import importlib.util
 import inspect
 import copy
+import glob
 import json
 import logging
 import subprocess  # nosec B404 - only runs the bundled TF runner
@@ -224,6 +225,30 @@ def _check_tf_environment():
         )
 
 
+def _tf_subprocess_env():
+    """Return the environment for the TensorFlow subprocess.
+
+    ``tensorflow[and-cuda]`` installs the CUDA libraries as pip packages
+    (``nvidia-*``) inside the TF environment, but TensorFlow only finds them
+    on ``LD_LIBRARY_PATH``. Without them it silently runs on the CPU. Their
+    ``lib`` folders are added here, for the TF subprocess only, so the
+    PyTorch models in this process keep their own CUDA libraries.
+    """
+    env = dict(os.environ, TF_FORCE_GPU_ALLOW_GROWTH="true")
+    # Not resolved: the venv's python is a symlink to the system python.
+    venv = os.path.dirname(os.path.dirname(config.TF_PYTHON))
+    pattern = os.path.join(
+        venv, "lib", "python3*", "site-packages", "nvidia", "*", "lib"
+    )
+    cuda_libs = sorted(glob.glob(pattern))
+    if cuda_libs:
+        existing = env.get("LD_LIBRARY_PATH")
+        env["LD_LIBRARY_PATH"] = os.pathsep.join(
+            cuda_libs + ([existing] if existing else [])
+        )
+    return env
+
+
 def _predict_in_tf_environment(model_name, sample, blocksize_parameter):
     """Run the prediction in the TensorFlow environment, in a child process.
 
@@ -257,7 +282,7 @@ def _predict_in_tf_environment(model_name, sample, blocksize_parameter):
                 f,
             )
 
-        env = dict(os.environ, TF_FORCE_GPU_ALLOW_GROWTH="true")
+        env = _tf_subprocess_env()
         # Fixed command (configured Python + bundled script), no shell.
         process = subprocess.run(  # nosec B603
             [config.TF_PYTHON, _TF_RUNNER, str(source), work_dir],
