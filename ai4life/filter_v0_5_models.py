@@ -122,6 +122,38 @@ def _runtime(model):
     return None
 
 
+# All bioimage.io models with their download counts, as the bioimage.io
+# website lists them (one request).
+HYPHA_MODELS_URL = (
+    "https://hypha.aicell.io/bioimage-io/artifacts/bioimage.io/children"
+    "?pagination=true&limit=2000&stage=false"
+    "&filters=%7B%22type%22%3A%22model%22%7D"
+)
+
+
+def _download_counts(timeout=60):
+    """Return {nickname: download count} from bioimage.io (Hypha).
+
+    Returns an empty dict if the list cannot be read; the models are then
+    written without a download count.
+    """
+    try:
+        with urllib.request.urlopen(  # nosec B310 - fixed https URL above
+            HYPHA_MODELS_URL, timeout=timeout
+        ) as response:
+            data = json.load(response)
+    except Exception as e:
+        print(f"Could not read the download counts from bioimage.io: {e}")
+        return {}
+    items = data.get("items", []) if isinstance(data, dict) else data
+    counts = {}
+    for item in items or []:
+        nickname = str(item.get("alias") or item.get("id", "")).split("/")[-1]
+        if nickname and item.get("download_count") is not None:
+            counts[nickname] = item["download_count"]
+    return counts
+
+
 def _bioimageio_inference_status(nickname, timeout=30):
     """Return the inference-check status of a model's BioImage.IO test
     report (e.g. ``"passed"``), or None if it cannot be read."""
@@ -148,8 +180,11 @@ def _cover_url(cover, source):
     return urljoin(source, path)
 
 
-def _make_entry(item, version, model, nickname, emoji, source):
+def _make_entry(
+    item, version, model, nickname, emoji, source, download_count=None
+):
     """Build the filtered_models.json entry for a supported model."""
+    license_ = getattr(model, "license", None)
     return {
         "id": nickname,
         "nickname": nickname,
@@ -169,6 +204,8 @@ def _make_entry(item, version, model, nickname, emoji, source):
         "runtime": _runtime(model),
         "authors": [{"name": author.name} for author in model.authors],
         "covers": [_cover_url(cover, source) for cover in model.covers],
+        "license": str(license_) if license_ else None,
+        "download_count": download_count,
     }
 
 
@@ -242,6 +279,7 @@ def filter_and_load_models(
     models_v0_5 = {}
     failed_models = []
     filter_report = {}
+    download_counts = _download_counts()
 
     for item in models:
         nickname = item["id"].split("/")[-1]
@@ -335,7 +373,13 @@ def filter_and_load_models(
         emoji = getattr(model, "id_emoji", None) or ""
         key = f"{nickname} {emoji}"
         models_v0_5[key] = _make_entry(
-            item, version, model, nickname, emoji, source
+            item,
+            version,
+            model,
+            nickname,
+            emoji,
+            source,
+            download_count=download_counts.get(nickname),
         )
         print(
             f"The model named {key} from AI4Life is supported"

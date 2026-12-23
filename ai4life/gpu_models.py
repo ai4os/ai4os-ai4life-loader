@@ -6,9 +6,9 @@ channels-first 3D convolutions (easy-going-sauropod). They are still offered
 on AI4EOSC, but marked so that users see they need a GPU:
 
 - ``requires_gpu: true`` in their ``models/filtered_models.json`` entry;
-- `` (GPU)`` after their ``id``, which the AI4EOSC dashboard shows in the
-  model list (the loader finds a model by the first word of its name, so
-  ``"persistent-ladybird (GPU)"`` still finds ``persistent-ladybird``);
+- `` (GPU)`` after their ``name``, which the AI4Life dashboard shows as
+  the title of the model page (``id`` is left unchanged: the dashboard
+  builds the model's bioimage.io link and the deployment from it);
 - the tag ``GPU_TAG`` in their ``tags``.
 
 Their ``description`` is left as on bioimage.io.
@@ -46,9 +46,9 @@ def requires_gpu(entry):
 def mark_requires_gpu(entry):
     """Mark a filtered_models.json entry as GPU-only (in place)."""
     entry["requires_gpu"] = True
-    nickname = str(entry.get("nickname") or entry.get("id") or "")
-    if nickname:
-        entry["id"] = nickname + GPU_LABEL
+    name = str(entry.get("name") or "")
+    if name and not name.endswith(GPU_LABEL):
+        entry["name"] = name + GPU_LABEL
     tags = list(entry.get("tags") or [])
     if GPU_TAG not in tags:
         entry["tags"] = tags + [GPU_TAG]
