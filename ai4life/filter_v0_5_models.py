@@ -18,6 +18,7 @@ The index is published by bioimage.io at ``INDEX_URL``.
 """
 
 import json
+import os
 import urllib.request
 from urllib.parse import urljoin
 
@@ -204,6 +205,40 @@ def _merge_reports(filter_report, previous_report, supported, in_index):
     return report
 
 
+# The filter refuses to replace filtered_models.json when the new list would
+# be much shorter than the current one: an incomplete bioimage.io index (as
+# on 23 December 2026: 69 of 192 models) or a network problem must not remove
+# working models from the platform. See _check_not_shrunk.
+MIN_KEEP_RATIO = float(os.getenv("AI4LIFE_FILTER_MIN_KEEP_RATIO", "0.8"))
+
+
+def _check_not_shrunk(models, output_json):
+    """Stop, without writing anything, if the list shrinks too much.
+
+    The new list must keep at least ``MIN_KEEP_RATIO`` of the models in the
+    current ``output_json``. Otherwise the filter exits with an error, so the
+    workflow fails and commits nothing. For an intended large change, set
+    ``AI4LIFE_FILTER_ALLOW_SHRINK=1``.
+    """
+    if os.getenv("AI4LIFE_FILTER_ALLOW_SHRINK") == "1":
+        return
+    try:
+        with open(output_json, "r") as file:
+            previous = json.load(file)
+    except (OSError, ValueError):
+        return
+    if not previous:
+        return
+    if len(models) < MIN_KEEP_RATIO * len(previous):
+        raise SystemExit(
+            f"Only {len(models)} supported model(s), against {len(previous)} "
+            f"in the current {output_json} (minimum kept: "
+            f"{MIN_KEEP_RATIO:.0%}). The bioimage.io index may be "
+            "incomplete; nothing was overwritten. If the change is "
+            "intended, run again with AI4LIFE_FILTER_ALLOW_SHRINK=1."
+        )
+
+
 def filter_and_load_models(
     input_json="index.json",
     output_json="filtered_models.json",
@@ -336,6 +371,7 @@ def filter_and_load_models(
         raise SystemExit(
             f"No models passed the filter, not overwriting {output_json}."
         )
+    _check_not_shrunk(models_v0_5, output_json)
 
     print(f"\n{len(models_v0_5)} supported model(s) written to {output_json}")
     with open(output_json, "w") as names_file:
