@@ -28,6 +28,10 @@ albumentations~=1.4.8
 ml-collections~=0.1.1
 networkx~=3.2.1
 opencv-python-headless~=4.10.0.82
+# biapy and empanada-dl require opencv-python; pin it to the same version as
+# the headless package, or pip installs OpenCV 5 into the same cv2 folder and
+# breaks "import cv2" (Cellpose models such as famous-fish fail).
+opencv-python~=4.10.0.82
 pillow~=10.3.0
 scikit-image~=0.24.0
 scikit-learn~=1.5.0
