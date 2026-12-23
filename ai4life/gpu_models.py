@@ -9,7 +9,8 @@ on AI4EOSC, but marked so that users see they need a GPU:
 - `` (GPU)`` after their ``id``, which the AI4EOSC dashboard shows in the
   model list (the loader finds a model by the first word of its name, so
   ``"persistent-ladybird (GPU)"`` still finds ``persistent-ladybird``);
-- a note at the start of their ``description``.
+- a note at the start of their ``description``;
+- the tag ``GPU_TAG`` in their ``tags``.
 
 The CI runs on CPUs only. A model whose CPU test fails with one of the
 ``GPU_ERROR_PATTERNS`` is marked this way instead of being reported as
@@ -20,6 +21,7 @@ This module has no heavy imports, so the scripts can use it on its own.
 
 GPU_LABEL = " (GPU)"
 GPU_NOTE = "Requires an NVIDIA GPU. "
+GPU_TAG = "requires-gpu"
 
 # Errors that mean "this model only runs on a CUDA GPU".
 GPU_ERROR_PATTERNS = (
@@ -50,4 +52,7 @@ def mark_requires_gpu(entry):
     description = entry.get("description") or ""
     if not description.startswith(GPU_NOTE):
         entry["description"] = GPU_NOTE + description
+    tags = list(entry.get("tags") or [])
+    if GPU_TAG not in tags:
+        entry["tags"] = tags + [GPU_TAG]
     return entry
