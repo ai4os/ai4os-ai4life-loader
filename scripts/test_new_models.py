@@ -10,8 +10,13 @@ only fails itself and never loses the results of the others.
 Results are written to scripts/test_results.json after every model:
     {
         "passed": ["model1", "model2"],
-        "failed": [{"model": "model3", "error": "..."}]
+        "failed": [{"model": "model3", "error": "..."}],
+        "needs_gpu": [{"model": "model4", "error": "..."}]
     }
+
+The CI runs on CPUs. A model that fails because it only runs on a CUDA GPU
+(see ai4life/gpu_models.py) goes to "needs_gpu" instead of "failed": it
+stays offered, marked as needing a GPU.
 
 Environment variables:
     MODEL_TEST_TIMEOUT  time limit per model in seconds (default 1200)
@@ -24,6 +29,11 @@ import os
 import subprocess
 import sys
 import time
+
+# ai4life/gpu_models.py on its own, without the heavy ai4life package
+_HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(_HERE, "..", "ai4life"))
+import gpu_models  # noqa: E402
 
 RESULTS_FILE = "scripts/test_results.json"
 DEFAULT_TIMEOUT = 1200  # seconds per model
@@ -57,7 +67,7 @@ def extract_error(output):
 def test_model(nickname, timeout):
     """Run the prediction test for one model.
 
-    Returns ``(passed, error_message)``.
+    Returns ``(passed, error_message, needs_gpu)``.
     """
     command = [
         sys.executable, "-m", "pytest",
@@ -76,24 +86,30 @@ def test_model(nickname, timeout):
         if isinstance(output, bytes):
             output = output.decode(errors="replace")
         print(output[-5000:])
-        return False, f"timed out after {timeout // 60} min"
+        return False, f"timed out after {timeout // 60} min", False
 
     output = result.stdout + (result.stderr or "")
     print(output if result.returncode else output[-2000:])
 
     if result.returncode == 0:
-        return True, None
+        return True, None, False
     if result.returncode == NO_TESTS_COLLECTED:
-        return False, "no test collected for this model"
+        return False, "no test collected for this model", False
     if result.returncode < 0:
         # killed by a signal, e.g. -9 when it ran out of memory
-        return False, f"test process killed by signal {-result.returncode}"
-    return False, extract_error(output)
+        return (
+            False, f"test process killed by signal {-result.returncode}", False
+        )
+    return False, extract_error(output), gpu_models.needs_gpu(output)
 
 
-def write_results(passed, failed):
+def write_results(passed, failed, needs_gpu=()):
     with open(RESULTS_FILE, "w") as f:
-        json.dump({"passed": passed, "failed": failed}, f, indent=2)
+        json.dump(
+            {"passed": passed, "failed": failed, "needs_gpu": list(needs_gpu)},
+            f,
+            indent=2,
+        )
 
 
 def main():
@@ -109,8 +125,8 @@ def main():
     with open(input_file) as f:
         model_keys = [line.strip() for line in f if line.strip()]
 
-    passed, failed = [], []
-    write_results(passed, failed)
+    passed, failed, gpu_only = [], [], []
+    write_results(passed, failed, gpu_only)
 
     if not model_keys:
         print("No new models to test.")
@@ -123,19 +139,25 @@ def main():
         nickname = nickname_of(key)
         print(f"\n{'=' * 60}\n[{i}/{len(model_keys)}] {nickname}\n{'=' * 60}")
         start = time.time()
-        ok, error = test_model(nickname, timeout)
+        ok, error, gpu = test_model(nickname, timeout)
         duration = int(time.time() - start)
         if ok:
             passed.append(nickname)
             print(f"--> {nickname}: PASSED ({duration}s)")
+        elif gpu:
+            gpu_only.append({"model": nickname, "error": error})
+            print(f"--> {nickname}: NEEDS A GPU ({duration}s): {error}")
         else:
             failed.append({"model": nickname, "error": error})
             print(f"--> {nickname}: FAILED ({duration}s): {error}")
         # save after every model, so finished results are never lost
-        write_results(passed, failed)
+        write_results(passed, failed, gpu_only)
 
     print(f"\n{'=' * 60}")
-    print(f"Results: {len(passed)} passed, {len(failed)} failed")
+    print(
+        f"Results: {len(passed)} passed, {len(failed)} failed, "
+        f"{len(gpu_only)} need a GPU (kept, marked)"
+    )
     for item in failed:
         print(f"  FAILED: {item['model']}: {item['error']}")
 

@@ -53,6 +53,8 @@ import api
 from . import selected_models
 
 import ai4life as aimodel
+import torch
+from ai4life import gpu_models
 import json
 
 model_names = selected_models.main()
@@ -151,6 +153,9 @@ def test_predict(pred_kwds):
     """Test the predict function."""
 
     model_name = pred_kwds["model_name"]
+    _, entry = aimodel.utils.get_model_entry(model_name)
+    if gpu_models.requires_gpu(entry) and not torch.cuda.is_available():
+        pytest.skip(f"{model_name} needs an NVIDIA GPU")
     options = input_files(model_name)
     accept = pred_kwds["accept"]
 

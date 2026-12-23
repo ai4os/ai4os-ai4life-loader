@@ -25,9 +25,10 @@ from bioimageio.core import load_description
 from bioimageio.spec.model import v0_5
 
 try:
-    from ai4life import failure_report
+    from ai4life import failure_report, gpu_models
 except ImportError:  # run as a script without the package installed
     import failure_report
+    import gpu_models
 
 # Every description is loaded as this format version: older (v0.4) ones are
 # updated by bioimageio.spec. Pinned to "0.5", not "latest", so a future
@@ -204,6 +205,22 @@ def _merge_reports(filter_report, previous_report, supported, in_index):
     return report
 
 
+def _keep_gpu_marks(models, output_json):
+    """Keep the GPU-only mark of models from the previous output_json.
+
+    The mark is set by the test workflow (see ai4life/gpu_models.py) and
+    would otherwise be lost every time the filter rewrites the file.
+    """
+    try:
+        with open(output_json, "r") as file:
+            previous = json.load(file)
+    except (OSError, ValueError):
+        return
+    for key, entry in models.items():
+        if gpu_models.requires_gpu(previous.get(key)):
+            gpu_models.mark_requires_gpu(entry)
+
+
 def filter_and_load_models(
     input_json="index.json",
     output_json="filtered_models.json",
@@ -337,6 +354,7 @@ def filter_and_load_models(
             f"No models passed the filter, not overwriting {output_json}."
         )
 
+    _keep_gpu_marks(models_v0_5, output_json)
     print(f"\n{len(models_v0_5)} supported model(s) written to {output_json}")
     with open(output_json, "w") as names_file:
         json.dump(models_v0_5, names_file, indent=4, cls=CustomEncoder)

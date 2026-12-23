@@ -4,7 +4,8 @@ Usage:
     python scripts/remove_failed_models.py scripts/test_results.json
 
 Reads test_results.json, removes any failed model entries from
-models/filtered_models.json, and writes the cleaned file back.
+models/filtered_models.json, marks the models that need a GPU
+("needs_gpu", see ai4life/gpu_models.py) and writes the file back.
 """
 
 import json
@@ -13,6 +14,7 @@ import sys
 from pathlib import Path
 
 import ai4life as aimodel
+from ai4life import gpu_models
 
 FILTERED_JSON = os.path.join(aimodel.config.MODELS_PATH, "filtered_models.json")
 
@@ -31,8 +33,9 @@ def main():
         results = json.load(f)
 
     failed = results.get("failed", [])
-    if not failed:
-        print("No failed models to remove.")
+    gpu_only = results.get("needs_gpu", [])
+    if not failed and not gpu_only:
+        print("No failed or GPU-only models.")
         sys.exit(0)
 
     with open(FILTERED_JSON) as f:
@@ -48,12 +51,23 @@ def main():
                 removed.append(key)
                 break
 
+    marked = []
+    for item in gpu_only:
+        for key, entry in models.items():
+            if key.split(" ")[0] == item["model"] or key == item["model"]:
+                gpu_models.mark_requires_gpu(entry)
+                marked.append(key)
+                break
+
     with open(FILTERED_JSON, "w") as f:
         json.dump(models, f, indent=4)
 
     print(f"Removed {len(removed)} failed model(s) from filtered_models.json:")
     for key in removed:
         print(f"  - {key}")
+    print(f"Marked {len(marked)} model(s) as needing a GPU:")
+    for key in marked:
+        print(f"  * {key}")
 
 
 if __name__ == "__main__":

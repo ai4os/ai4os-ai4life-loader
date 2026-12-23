@@ -113,10 +113,11 @@ jobs:
           echo "failed_count=0" >> $GITHUB_OUTPUT
         fi
 
-    # ── Step 3: Remove failed models from filtered_models.json ──
+    # ── Step 3: Remove failed models from filtered_models.json and mark the
+    # models that need a GPU (they stay offered, see ai4life/gpu_models.py) ──
     - name: Remove failed models
       id: remove
-      if: steps.check.outputs.has_new_models == 'true' && steps.results.outputs.failed_count != '0'
+      if: steps.check.outputs.has_new_models == 'true'
       run: |
         python scripts/remove_failed_models.py scripts/test_results.json
 

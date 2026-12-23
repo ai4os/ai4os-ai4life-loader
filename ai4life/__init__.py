@@ -26,6 +26,7 @@ import numpy as np
 
 # Registers torchvision's operators (e.g. torchvision::nms) so that
 # TorchScript models using them can be loaded.
+import torch
 import torchvision  # noqa: F401
 import os
 
@@ -33,7 +34,7 @@ from bioimageio.core import create_prediction_pipeline
 from bioimageio.core import predict as predict_
 import tempfile
 from bioimageio.core import Tensor
-from ai4life import utils
+from ai4life import gpu_models, utils
 from bioimageio.spec.model import v0_5
 from bioimageio.core.digest_spec import (
     get_member_ids,
@@ -451,8 +452,19 @@ def _run_prediction(model_name, model, sample, blocksize_parameter=None):
             raise error
 
 
+def check_gpu(model_name):
+    """Raise a clear error if a GPU-only model runs without a CUDA GPU."""
+    _, entry = utils.get_model_entry(model_name)
+    if gpu_models.requires_gpu(entry) and not torch.cuda.is_available():
+        raise RuntimeError(
+            f"The model {model_name} needs an NVIDIA GPU (CUDA), but none "
+            "is available. Please deploy it with a GPU."
+        )
+
+
 def warm(**kwargs):
     """Main/public method to start up the model"""
+    check_gpu(config.MODEL_NAME)
     if _runtime_of(config.MODEL_NAME) == "tf":
         _check_tf_environment()
     utils.load_models(config.MODEL_NAME, perform_io_checks=True)
@@ -460,6 +472,7 @@ def warm(**kwargs):
 
 def predict(model_name, **options):
     """Main/public method to perform prediction"""
+    check_gpu(model_name)
     model = _load_v0_5_model(model_name)
     input_output_info = utils.get_model_io_info(model)
     input_ids = list(get_member_ids(model.inputs))

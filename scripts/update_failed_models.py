@@ -60,7 +60,9 @@ def latest_versions(index):
 def update_report(report, results, links, versions):
     """Return ``report`` updated with the test ``results``."""
     report = dict(report)
-    for nickname in results.get("passed", []):
+    # Models that need a GPU are offered (marked), so not in the report.
+    gpu_only = [item["model"] for item in results.get("needs_gpu", [])]
+    for nickname in list(results.get("passed", [])) + gpu_only:
         entry = report.get(nickname)
         if entry and entry.get("stage") == failure_report.PREDICTION_TEST:
             del report[nickname]
